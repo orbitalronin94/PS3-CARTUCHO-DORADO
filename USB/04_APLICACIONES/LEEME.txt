@@ -1,30 +1,30 @@
-APLICACIONES HOMEBREW — CARTUCHO DORADO
+CARTUCHO DORADO — INSTALADORES HOMEBREW
 
-INSTALADORES BASE (descarga oficial directa)
-1) PKGi PS3 1.5.0
-   https://github.com/bucanero/pkgi-ps3/releases/download/v1.5.0/pkgi-ps3.pkg
-2) webMAN MOD 1.47.50
-   https://github.com/aldostools/webMAN-MOD/releases/download/1.47.50/webMAN_MOD_1.47.50_Installer.pkg
-3) Apollo Save Tool 2.5.0
-   https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps3.pkg
+Esta carpeta contiene los PKG descargados desde las publicaciones oficiales de sus autores por el workflow de construcción del USB. El paquete USB listo para copiar incluye los binarios, no solo estos enlaces.
 
-DESCARGA AUTOMATIZADA EN ANDROID (Termux) O LINUX
-1. En Termux, instala curl y coreutils: pkg install curl coreutils
-2. Da acceso al almacenamiento: termux-setup-storage
-3. Abre esta carpeta USB/04_APLICACIONES desde Termux.
-4. Ejecuta: sh descargar-homebrew.sh
-5. El script descarga los tres PKG y verifica SHA-256. Los guarda en esta misma carpeta.
-6. Copia la carpeta completa al pendrive USB.
+PKG BASE INCLUIDOS
+1. PKGi PS3 1.5.0 — cliente de descargas; solo usar con contenido autorizado.
+2. webMAN MOD 1.47.50 — gestor, servidor y control de ventilación.
+3. Apollo Save Tool 2.5.0 — gestión y respaldo de partidas.
 
-También puedes abrir los tres enlaces directos en el navegador del móvil y mover los PKG descargados a esta carpeta. No instales nada en la PS3 hasta confirmar firmware y CFW/HEN.
+El script descargar-homebrew.sh obtiene esos tres ficheros desde los releases oficiales y comprueba sus SHA-256 antes de aceptarlos. El inventario queda en SHA256SUMS.txt. No se aceptan descargas vacías ni hashes distintos.
 
-APLICACIONES ADICIONALES (opcionales; revisar compatibilidad)
-- IRISMAN 4.91.2: https://github.com/aldostools/IRISMAN/releases/tag/4.91
-  El upstream publica soporte 4.91; no se declara validado para 4.93.
-- Movian: https://apps.movian.eu/
-- RetroArch PSX CE: https://github.com/crystalct/RetroArch_PSX_CE/releases
-- PyPS3tools (PC, no PS3): https://github.com/littlebalup/PyPS3tools
+INSTALACIÓN EN LA PS3
+- No instales nada hasta terminar la liberación y confirmar si la consola está en CFW o HEN.
+- Copia los .pkg a la raíz del USB FAT32 (o usa Package Manager > Install Package Files si ya está disponible).
+- Instala primero webMAN MOD si necesitas gestión/temperaturas; Apollo es opcional.
+- PKGi es opcional y no incluye juegos. No se proporciona catálogo de juegos comerciales, RAP/RIF ni credenciales.
+- No instales los tres por obligación: selecciona solo lo que necesites.
 
-No instales todo por sistema. Comprueba si tu entorno es CFW o HEN y las notas del autor.
-No se incluyen juegos comerciales, DLC, RAP/RIF, catálogos de juegos ni credenciales.
-PKGi es un cliente de catálogos: no certifica los derechos ni la seguridad de los enlaces externos.
+DESCARGA MANUAL EN ANDROID (Termux) O LINUX
+1. Instala curl y coreutils: pkg install curl coreutils
+2. Ejecuta sh descargar-homebrew.sh desde esta carpeta.
+3. Comprueba SHA256SUMS.txt y copia los .pkg al USB.
+
+FUENTES OFICIALES
+- PKGi PS3: https://github.com/bucanero/pkgi-ps3/releases
+- webMAN MOD: https://github.com/aldostools/webMAN-MOD/releases
+- Apollo Save Tool: https://github.com/bucanero/apollo-ps3/releases
+
+LICENCIAS Y TERCEROS
+Cada aplicación conserva su licencia y autoría original. Este proyecto no modifica los binarios y no garantiza ni controla servicios, bases de datos o catálogos externos. Revisa las licencias y procedencia antes de usar.
