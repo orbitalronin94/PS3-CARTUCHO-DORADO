@@ -1,5 +1,9 @@
 # Manifiesto de contenido
 
+## Origen del Cartucho Dorado
+
+La PS3 CECHG04 se compró a finales de 2009 o en 2010 (la fecha exacta está por confirmar). El lector falló tras aproximadamente un año de servicio y la consola quedó sin poder disfrutarse con normalidad. Este proyecto busca recuperarla y darle una segunda vida mediante una liberación segura, homebrew y experimentación.
+
 ## Esta versión sí contiene
 
 - README principal.
