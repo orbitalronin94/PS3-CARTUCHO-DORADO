@@ -1,6 +1,6 @@
 # 🟡 CARTUCHO DORADO — PS3 FAT CECHG04
 
-**Un segundo comienzo para una PlayStation 3 que todavía tiene mucho que dar.**
+**Una segunda vida para una PS3 comprada en 2010, que apenas pudo disfrutarse durante su primer año por una avería en el lector.**
 
 ## Por qué existe este proyecto
 
