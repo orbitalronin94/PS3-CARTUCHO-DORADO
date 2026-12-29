@@ -1,36 +1,45 @@
 # Matriz de modelos PS3 — CFW, HEN y tipo de flash
 
-**Documento de orientación, no sustituto de la comprobación por modelo exacto.** Revisión: 29-12-2026. Si una herramienta detecta incompatibilidad, manda la comprobación de la herramienta y se cancela.
+**Matriz orientativa de identificación. No es autorización para instalar CFW/HEN.** La revisión exacta de placa y el resultado de las herramientas vigentes prevalecen sobre cualquier tabla resumida.
 
-## Clasificación inicial
+## Familias conocidas
 
-| Familia comercial | Modelos | Ruta general | Qué falta confirmar |
+| Familia | Modelos habituales | Orientación general | Comprobación obligatoria |
 |---|---|---|---|
-| FAT | CECHA–CECHQ | CFW tradicional compatible en los modelos retail FAT | Modelo completo, flash NAND/NOR, firmware y estado de la placa |
-| Slim | CECH-20xx | CFW compatible | Firmware actual y mínimo de fábrica |
-| Slim | CECH-21xx | CFW compatible | Firmware actual y mínimo de fábrica |
-| Slim | CECH-25xx | CFW condicional | MinVerChk / mínimo de fábrica; no asumir por el prefijo |
-| Slim | CECH-30xx | HEN, no CFW tradicional | Firmware/HFW exactos |
-| Super Slim | CECH-40xx / 42xx / 43xx | HEN, no CFW tradicional por software | Revisión exacta y tipo de almacenamiento; algunas variantes tienen eMMC |
+| FAT | CECHA–CECHQ | Muchos modelos retail admiten CFW tradicional | Modelo completo, revisión de placa, NAND/NOR, firmware y estado de BD |
+| Slim | CECH-20xx | CFW tradicional generalmente compatible | Firmware actual, placa y flash |
+| Slim | CECH-21xx | CFW tradicional generalmente compatible | Firmware actual, placa y flash |
+| Slim | CECH-25xx | CFW condicional | MinVerChk y compatibilidad real; no asumir por prefijo |
+| Slim | CECH-30xx | Normalmente HEN, no CFW tradicional | Revisión y firmware/HFW admitido |
+| Super Slim | CECH-40xx/42xx/43xx | Normalmente HEN | Sufijo, revisión, firmware y tipo de almacenamiento |
 
-## NAND y NOR: no deducir a ojo
+Esta tabla no cubre todas las variantes regionales, placas sustituidas, unidades de desarrollo/test, reparaciones con motherboard cambiada ni casos raros. Si hay discrepancia, marca el caso como **DESCONOCIDO** y no continúes hasta identificarlo.
 
-- **NAND:** FAT CECHA/B/C/E/G.
-- **NOR:** FAT CECHH/J/K/L/M/P/Q; Slim CECH-20xx/21xx/25xx/30xx; Super Slim con sufijos B/C en las familias documentadas.
-- **eMMC:** algunas Super Slim CECH-4xxxA. No confundas eMMC con NOR.
-- Los sufijos y revisiones importan. Para modelos no listados, unidades de desarrollo o placas sustituidas, consulta el diagrama técnico antes de seleccionar una herramienta.
-- La selección final debe hacerse con la tabla de modelo y con la detección de la herramienta de dump/flash. No selecciones un tipo de memoria solo por el aspecto de la carcasa.
-- CECHG04 del caso original: NAND.
+## NAND, NOR y eMMC
 
-## Regla de compatibilidad CFW
+- **NAND:** modelos FAT CECHA/B/C/E/G documentados.
+- **NOR:** otros modelos FAT documentados y diversas Slim; la asignación debe confirmarse por modelo/placa.
+- **eMMC:** presente en algunas Super Slim; no debe confundirse con NOR.
+- Nunca deduzcas la memoria solo por la forma exterior de la consola. Consulta el diagrama de hardware y confirma con una herramienta apropiada para esa placa.
+- La CECHG04 del caso fundador usa NAND. Esa particularidad no se extrapola a todas las PS3.
 
-La compatibilidad no se decide por firmware actual únicamente. En modelos Slim condicionales se debe comprobar el mínimo de fábrica (MinVerChk) y/o el resultado de una herramienta de compatibilidad actual. El firmware mínimo no es el firmware instalado actualmente.
+## Reglas para decidir CFW/HEN
 
-## Fuentes
-- PS3 Developer Wiki — Flash hardware: https://www.psdevwiki.com/ps3/Flash_%28Hardware%29
-- PS3 Developer Wiki — SKU models: https://www.psdevwiki.com/ps3/SKU_Models
-- ConsoleMods — Getting Started: https://consolemods.org/wiki/PS3:Getting_Started
-- PSX-Place — Flash Writer 4.93: https://www.psx-place.com/resources/ps3xploit-flash-writer-4-93-hfw-req.1691/
-- ConsoleMods — Firmwares: https://consolemods.org/wiki/PS3:Firmwares
+1. Registra el código CECH completo, incluyendo sufijos.
+2. Comprueba que etiqueta, información del sistema y placa coinciden.
+3. Identifica NAND/NOR/eMMC con fuente técnica fiable.
+4. Registra el firmware instalado; no lo confundas con el mínimo de fábrica.
+5. En modelos condicionales, comprueba MinVerChk y una matriz/herramienta vigente.
+6. Verifica que el método y la versión de la herramienta siguen admitidos para ese firmware concreto.
+7. Si la consola tiene CFW/HEN previo, historial de brick, controladora BD averiada o placa cambiada, sigue la casuística correspondiente.
 
-Si el modelo no aparece, es una consola de desarrollo, tiene placa sustituida o la etiqueta no coincide con la información del sistema, clasifícala como **DESCONOCIDA** y no instales ningún PUP.
+**NoBD:** que el lector no lea discos no demuestra que la consola necesite NoBD. Distingue lente, mecanismo, conexión y controladora BD. NoBD solo se contempla tras diagnóstico y verificación de compatibilidad.
+
+## Fuentes técnicas
+
+- PS3 Developer Wiki — [Flash hardware](https://www.psdevwiki.com/ps3/Flash_%28Hardware%29)
+- PS3 Developer Wiki — [SKU models](https://www.psdevwiki.com/ps3/SKU_Models)
+- ConsoleMods — [Getting Started](https://consolemods.org/wiki/PS3:Getting_Started)
+- ConsoleMods — [Firmwares](https://consolemods.org/wiki/PS3:Firmwares)
+
+Las compatibilidades y herramientas cambian con el tiempo. Revisa las fuentes originales en cada compilación del kit y registra la fecha de verificación.
