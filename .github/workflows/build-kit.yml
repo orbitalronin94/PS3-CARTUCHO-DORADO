@@ -1,4 +1,4 @@
-name: Build Cartucho Dorado — CECHG04
+name: Validate Cartucho Dorado USB tree
 
 on:
   workflow_dispatch:
@@ -12,11 +12,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: cartucho-dorado-cechg04-${{ github.ref }}
+  group: cartucho-dorado-usb-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  package-cechg04:
+  validate-usb-tree:
     runs-on: ubuntu-latest
     steps:
       - name: Download exact source commit
@@ -33,21 +33,14 @@ jobs:
           test -n "$SOURCE_DIR"
           cp -a "$SOURCE_DIR/." .
 
-      - name: Install packaging tools
-        run: sudo apt-get update && sudo apt-get install -y zip
-
-      - name: Validate repository
-        run: bash scripts/check-repo.sh
-
-      - name: Build single complete CECHG04 package
-        run: bash scripts/build-cechg04.sh
-
-      - name: Upload ZIP and SHA-256
-        uses: actions/upload-artifact@v4
-        with:
-          name: PS3-CARTUCHO-DORADO-CECHG04-COMPLETO
-          path: |
-            dist/PS3_CARTUCHO_DORADO_CECHG04_COMPLETO.zip
-            dist/PS3_CARTUCHO_DORADO_CECHG04_COMPLETO.zip.sha256
-          if-no-files-found: error
-          retention-days: 90
+      - name: Validate repository structure and scripts
+        run: |
+          set -euo pipefail
+          bash scripts/check-repo.sh
+          bash -n USB/04_APLICACIONES/descargar-homebrew.sh
+          test -s USB/LEEME-USB.md
+          test -s USB/01_LIBERACION/EXPLOITS-WEB.md
+          test -s USB/02_COPIAS_Y_DIAGNOSTICO/LEEME.md
+          test -s USB/03_FIRMWARE/LEEME.md
+          test -s USB/04_APLICACIONES/LEEME.txt
+          echo "USB folder and download script: OK"
