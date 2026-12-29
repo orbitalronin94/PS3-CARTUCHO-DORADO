@@ -23,4 +23,4 @@ CECHG04 es una FAT CFW-compatible con NAND. No instales nada hasta conocer el fi
 
 No se incluyen PUP de Sony/CFW/HFW, dumps NAND, claves, juegos comerciales, DLC ni licencias RAP/RIF. Las herramientas web necesitan conexión a Internet. Las aplicaciones y catálogos de terceros conservan sus propias licencias; Cartucho Dorado no certifica el contenido que servicios externos ofrezcan.
 
-La compilación de Actions puede seguir generando un artefacto de verificación, pero no es el método principal de distribución ni sustituye la carpeta versionada del repositorio.
+El workflow de Actions valida la estructura de la carpeta USB y la sintaxis del descargador; no crea un ZIP de distribución.
