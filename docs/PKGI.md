@@ -31,3 +31,15 @@ No configures listas que distribuyan juegos comerciales, DLC, licencias o materi
 
 Documentación y formato:
 https://github.com/bucanero/pkgi-ps3
+
+## Aviso sobre catálogos y contenido de terceros
+
+PKGi es un **gestor/cliente de catálogos**, no un servicio editorial que certifique los derechos de cada elemento. Aunque el Cartucho Dorado solo prepara una pequeña lista de aplicaciones homebrew de sus fuentes oficiales, el usuario puede configurar bases de datos externas. Esas bases pueden contener enlaces aportados por terceros, archivos modificados, contenido mal etiquetado o descargas que infrinjan derechos de autor.
+
+- El proyecto no mantiene, controla ni verifica catálogos externos.
+- No recomendamos listas de procedencia desconocida ni mirrors de juegos comerciales.
+- Antes de descargar, comprueba quién publica el archivo, su licencia, su hash y si tienes autorización para obtenerlo.
+- No introduzcas credenciales, RAP/RIF ni datos de cuenta en bases o servicios de terceros.
+- Que PKGi muestre un elemento o permita descargarlo **no demuestra** que la descarga esté autorizada o sea segura.
+
+La responsabilidad de elegir fuentes y comprobar los derechos del contenido descargado corresponde al usuario. Este aviso no pretende excluir responsabilidades legales que no puedan excluirse por ley.
