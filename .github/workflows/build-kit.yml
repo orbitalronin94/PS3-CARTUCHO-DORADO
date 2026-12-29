@@ -21,16 +21,18 @@ jobs:
       - name: Install packaging tools
         run: sudo apt-get update && sudo apt-get install -y zip curl
 
-      - name: Build kit and download pinned official PKG assets
+      - name: Build full kit and standalone routes
         run: bash scripts/build-kit.sh
 
-      - name: Upload ZIP as workflow artifact
+      - name: Upload packages as workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: CARTUCHO-DORADO-PS3
           path: |
             PS3_CARTUCHO_DORADO_FULL.zip
-            PS3_CARTUCHO_DORADO_FULL.zip.sha256
+            PS3_CARTUCHO_DORADO_RUTA_A.zip
+            PS3_CARTUCHO_DORADO_RUTA_B.zip
+            PS3_CARTUCHO_DORADO_PACKAGES.sha256
           if-no-files-found: error
           retention-days: 90
 
@@ -41,6 +43,8 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" \
             PS3_CARTUCHO_DORADO_FULL.zip \
-            PS3_CARTUCHO_DORADO_FULL.zip.sha256 \
+            PS3_CARTUCHO_DORADO_RUTA_A.zip \
+            PS3_CARTUCHO_DORADO_RUTA_B.zip \
+            PS3_CARTUCHO_DORADO_PACKAGES.sha256 \
             --title "Cartucho Dorado ${GITHUB_REF_NAME}" \
-            --notes "Paquete generado automáticamente. Incluye documentación y PKG obtenidos de Releases oficiales fijadas a versiones concretas. Lee README y docs antes de instalar. No incluye firmware CFW/PUP ni catálogos de juegos comerciales."
+            --notes "Paquete generado automáticamente. Incluye el kit completo y dos ZIP autónomos por firmware. Los PKG se obtienen de Releases oficiales fijadas a versiones concretas. No incluye CFW/HFW PUP ni juegos comerciales; consulta cada manifiesto antes de instalar."
