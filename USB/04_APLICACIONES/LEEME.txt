@@ -1,16 +1,24 @@
 APLICACIONES HOMEBREW — CARTUCHO DORADO
 
-Los instaladores base se descargan desde las Releases oficiales fijadas a una versión concreta:
-- PKGi PS3 1.5.0
-- webMAN MOD 1.47.50
-- Apollo Save Tool 2.5.0
+INSTALADORES BASE (descarga oficial directa)
+1) PKGi PS3 1.5.0
+   https://github.com/bucanero/pkgi-ps3/releases/download/v1.5.0/pkgi-ps3.pkg
+2) webMAN MOD 1.47.50
+   https://github.com/aldostools/webMAN-MOD/releases/download/1.47.50/webMAN_MOD_1.47.50_Installer.pkg
+3) Apollo Save Tool 2.5.0
+   https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps3.pkg
 
-En Linux/Termux, ejecuta:
-  sh descargar-homebrew.sh
+DESCARGA AUTOMATIZADA EN ANDROID (Termux) O LINUX
+1. En Termux, instala curl y coreutils: pkg install curl coreutils
+2. Da acceso al almacenamiento: termux-setup-storage
+3. Abre esta carpeta USB/04_APLICACIONES desde Termux.
+4. Ejecuta: sh descargar-homebrew.sh
+5. El script descarga los tres PKG y verifica SHA-256. Los guarda en esta misma carpeta.
+6. Copia la carpeta completa al pendrive USB.
 
-El script descarga los tres PKG y verifica sus SHA-256. Necesita conexión a Internet, curl y sha256sum.
+También puedes abrir los tres enlaces directos en el navegador del móvil y mover los PKG descargados a esta carpeta. No instales nada en la PS3 hasta confirmar firmware y CFW/HEN.
 
-Aplicaciones adicionales (descarga manual y compatibilidad por comprobar):
+APLICACIONES ADICIONALES (opcionales; revisar compatibilidad)
 - IRISMAN 4.91.2: https://github.com/aldostools/IRISMAN/releases/tag/4.91
   El upstream publica soporte 4.91; no se declara validado para 4.93.
 - Movian: https://apps.movian.eu/
