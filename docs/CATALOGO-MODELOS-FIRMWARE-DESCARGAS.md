@@ -18,6 +18,12 @@ Los enlaces a ZIP concretos se habilitarán en Releases cuando exista una public
 5. Abre el ZIP/guía de la ruta indicada, y verifica de nuevo el modelo, la memoria flash y la compatibilidad del método para ese firmware exacto.
 6. Si el modelo, sufijo, placa o firmware no aparecen, usa la fila **DESCONOCIDO** y no instales ningún PUP ni escribas la flash.
 
+## Fichas individuales de modelo
+
+- [PS3 FAT CECHG04 — NAND, rutas CFW A/B, alternativa HEN y avería Blu-ray](modelos/CECHG04.md)
+
+Las fichas individuales prevalecen sobre las tablas resumidas cuando existan datos específicos de una revisión.
+
 ## Catálogo por familia y modelo
 
 | Familia / códigos CECH habituales | Memoria habitual* | Orientación inicial | Firmware y guía/descarga |
