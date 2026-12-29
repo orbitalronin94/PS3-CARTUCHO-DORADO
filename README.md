@@ -2,49 +2,63 @@
 
 **Kit de preparación, liberación CFW y homebrew para PlayStation 3 CECHG04 (NAND).**
 
-> **Estado de esta primera versión:** documentación y estructura publicadas. Todavía NO incluye instaladores PKG/PUP, exploits, dumps NAND ni catálogos de descargas. No instales nada basándote en un nombre de archivo sin verificar su origen y compatibilidad.
+> **Estado:** repositorio documental + empaquetador reproducible. El ZIP completo se construye con GitHub Actions y descarga tres PKG desde Releases oficiales fijadas a versiones concretas. No incluye CFW/PUP, exploits, dumps NAND ni bases de datos con enlaces a juegos comerciales.
 
 ## Empieza aquí — en este orden
 
 1. **No actualices la PS3.** No formatees el disco ni restaures ajustes.
 2. En la consola abre: **Ajustes → Ajustes del sistema → Información del sistema**.
 3. Anota exactamente el número de **Software del sistema** en [REGISTRO.md](docs/REGISTRO.md).
-4. Comprueba que la etiqueta inferior/trasera indica **CECHG04**.
+4. Comprueba que la etiqueta indica **CECHG04**.
 5. Lee [README A PRUEBA DE IDIOTAS](docs/LEEME-PRIMERO.md).
 6. No empieces el parcheo de flash hasta tener un dump NAND completo y verificado.
 
-## ¿Qué prepara este repositorio?
+## Qué incluye el ZIP generado
 
-- Identificación de firmware y árbol de decisión para CFW.
-- Protección y verificación de NAND (este modelo pertenece a la familia NAND).
-- Instalación ordenada de homebrew.
-- PKGi PS3 para catálogos legales de homebrew, demos, freeware y contenido autorizado.
-- Fuentes oficiales, licencias y solución de problemas.
+- PKGi PS3 v1.5.0.
+- webMAN MOD 1.47.50 Installer.
+- Apollo Save Tool v2.5.0.
+- Documentación de CFW/NAND, instalación y recuperación.
+- Manifiesto de binarios y hashes SHA-256.
 
-## Lo que NO es
+Las versiones y enlaces están fijados en [Inventario de binarios](docs/INVENTARIO-BINARIOS.md). Los hashes se generan durante la compilación.
 
-No es un instalador automático ni un firmware personalizado. No contiene juegos comerciales, claves, licencias RAP/RIF, dumps de consola ni enlaces a copias no autorizadas. PKGi es un gestor/descargador: **no convierte cualquier catálogo de Internet en legal**.
+## Qué no incluye
 
-## Descarga
+- CFW/PUP: el firmware actual de tu consola es desconocido; no se puede escoger con seguridad.
+- Dumps NAND/NOR, exploits ni datos únicos de la consola.
+- Juegos comerciales, DLC o licencias de terceros.
+- Catálogo PKGi preconfigurado con URLs no verificadas.
 
-En GitHub pulsa **Code → Download ZIP** para descargar el repositorio. También puedes abrir **Releases** cuando se publique una versión empaquetada. El ZIP de GitHub contiene los archivos de este repositorio, no binarios externos que no estén expresamente incluidos.
+PKGi es un gestor/descargador: **no convierte cualquier catálogo de Internet en legal**. Configura únicamente fuentes con permiso de distribución.
+
+## Descargar el paquete
+
+1. Abre la pestaña **Actions**.
+2. Ejecuta **Build Cartucho Dorado** con **Run workflow**.
+3. Descarga el artefacto `CARTUCHO-DORADO-PS3`.
+4. Comprueba el SHA-256 antes de copiarlo al USB.
+
+Al crear un tag `vX.Y.Z`, GitHub Actions también publica una Release con el ZIP y su checksum. Consulta [cómo construirlo](docs/README-ACTUALIZACIONES.md).
 
 ## Documentos
 
-- [LEEME-PRIMERO.md](docs/LEEME-PRIMERO.md) — guía para principiantes.
-- [REGISTRO.md](docs/REGISTRO.md) — apunta el firmware y el estado de la consola.
-- [RUTA-CFW.md](docs/RUTA-CFW.md) — árbol de decisión, sin improvisaciones.
-- [NAND.md](docs/NAND.md) — copia de seguridad y verificación.
-- [HOMEBREW.md](docs/HOMEBREW.md) — utilidades recomendadas.
-- [PKGI.md](docs/PKGI.md) — configuración de catálogos legales.
-- [FUENTES.md](docs/FUENTES.md) — repositorios y documentación originales.
-- [CONTENIDO-Y-LIMITACIONES.md](docs/CONTENIDO-Y-LIMITACIONES.md) — manifiesto exacto.
+- [LEEME-PRIMERO.md](docs/LEEME-PRIMERO.md)
+- [REGISTRO.md](docs/REGISTRO.md)
+- [RUTA-CFW.md](docs/RUTA-CFW.md)
+- [NAND.md](docs/NAND.md)
+- [HOMEBREW.md](docs/HOMEBREW.md)
+- [PKGI.md](docs/PKGI.md)
+- [INVENTARIO-BINARIOS.md](docs/INVENTARIO-BINARIOS.md)
+- [FUENTES.md](docs/FUENTES.md)
+- [CONTENIDO-Y-LIMITACIONES.md](docs/CONTENIDO-Y-LIMITACIONES.md)
+- [README-ACTUALIZACIONES.md](docs/README-ACTUALIZACIONES.md)
 
 ## Requisitos
 
 - PS3 FAT CECHG04.
-- USB de 8 GB; para las herramientas de PS3 se suele usar FAT32/MBR.
-- Un ordenador para descargar y comprobar archivos.
+- USB de 8 GB; para herramientas de PS3 se suele usar FAT32/MBR.
+- Un ordenador para descargar y comprobar el ZIP.
 - Conexión a Internet durante las fases que requieran Toolset o descargas. No hace falta iniciar sesión en PSN.
 - Alimentación estable; nunca interrumpas una operación de escritura de flash.
 
