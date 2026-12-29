@@ -27,6 +27,7 @@ fetch "https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps
 
 cp "$ROOT/README.md" "$STAGE/README.md"
 cp -R "$ROOT/docs" "$STAGE/docs"
+cp "$ROOT/README.en.md" "$STAGE/README.en.md"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE"
 cp "$ROOT/CONTRIBUTING.md" "$STAGE/CONTRIBUTING.md"
 cp -R "$ROOT/RUTA_A_FIRMWARE_355_O_ANTERIOR" "$STAGE/RUTA_A_FIRMWARE_355_O_ANTERIOR"
