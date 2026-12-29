@@ -19,3 +19,7 @@ No redistribuimos un PUP cuya procedencia/hash no pueda verificarse. La presenci
 
 ## Prohibiciones de seguridad
 Nunca usar PUP de otra consola, DEX en retail CEX, NOR en NAND, NoBD/NoBT sin diagnóstico o firmware descargado de mirrors desconocidos. No ejecutar actualización por Internet desde XMB para instalar CFW: puede instalar OFW.
+
+
+## Estado de los binarios en el ZIP
+Los directorios `LIBERACION/` contienen el manifiesto, la variante que corresponde y la fuente de descarga. **Los PUP de Sony/HFW/CFW no se redistribuyen dentro del ZIP**: son archivos de firmware de terceros, dependen del modelo y del procedimiento exacto, y no deben mezclarse en un paquete universal. Descárgalos desde la fuente del desarrollador enlazada en la subruta y verifica el hash publicado antes de usarlos.
