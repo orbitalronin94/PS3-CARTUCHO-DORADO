@@ -24,7 +24,6 @@ required=(
   CASOS/NO-HAY-MANDO-USB.md
   CASOS/CONSOLA-EN-CFW-O-HEN.md
   CASOS/RECUPERACION-Y-ERRORES.md
-  scripts/build-kit.sh
   CONTRIBUTING.md
   USB/LEEME-USB.md
   USB/01_LIBERACION/EXPLOITS-WEB.md
@@ -44,7 +43,6 @@ for file in "${required[@]}"; do
   fi
 done
 
-bash -n scripts/build-kit.sh
 bash -n USB/04_APLICACIONES/descargar-homebrew.sh
 grep -q '4.93.1 CEX' RUTA_C_HEN_MODELOS_NO_COMPATIBLES/LIBERACION/README.md
 grep -q 'Flash Writer' RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/README.md
