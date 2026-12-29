@@ -99,3 +99,12 @@ El ZIP completo se genera mediante GitHub Actions. Consulta [cómo construirlo](
 La Ruta B ahora separa expresamente 4.92 de 4.93: Flash Writer 4.93 requiere HFW 4.93.1 y no debe reutilizarse en firmwares anteriores.
 - [Ruta C — HEN para modelos sin CFW tradicional](RUTA_C_HEN_MODELOS_NO_COMPATIBLES/README.md)
 - [Guía maestra HEN](docs/RUTA-HEN.md)
+
+
+## English documentation
+- [English project overview](README.en.md)
+- [Model matrix](docs/en/MODEL-MATRIX.md)
+- [CFW routes](docs/en/CFW-ROUTES.md)
+- [HEN route](docs/en/HEN-ROUTE.md)
+- [Safety and recovery](docs/en/SAFETY.md)
+
