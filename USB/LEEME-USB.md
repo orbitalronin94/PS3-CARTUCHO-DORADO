@@ -1,30 +1,103 @@
-# Cartucho Dorado — carpeta USB
+# CARTUCHO DORADO — README PRINCIPAL DEL USB
 
-Esta carpeta está pensada para copiarse a la raíz de un USB FAT32. No requiere instalar nada en un ordenador ni ejecutar un instalador automático en la PS3.
+**Lee este archivo antes de instalar nada.** Este kit está preparado para la PS3 FAT CECHG04 (NAND), pero conserva rutas separadas para otros modelos y firmwares. No tienes que instalarlo todo: identifica tu caso y utiliza solo la ruta indicada.
 
-## Preparar el pendrive
+## 1. Preparar el pendrive
 
-1. Descarga el repositorio desde GitHub: **Code → Download ZIP**.
-2. Extrae el archivo en el móvil/ordenador.
-3. Copia el contenido de esta carpeta `USB/` a la raíz del pendrive.
-4. Mantén la estructura de subcarpetas.
-5. Conecta el USB a la PS3 solo cuando la guía de tu firmware lo indique.
+- Memoria recomendada para este kit: 8 GB.
+- Tabla de particiones: MBR.
+- Sistema de archivos: FAT32.
+- Copia el contenido de la carpeta `USB/` directamente a la raíz del pendrive.
+- Conserva los nombres y subcarpetas. No mezcles archivos de rutas distintas.
+- No ejecutes scripts en la PS3: los scripts de descarga se ejecutan en Linux/Termux/PC.
 
-GitHub entrega las carpetas mediante su archivo ZIP estándar. No hay un ZIP personalizado del Cartucho Dorado como formato obligatorio. Si GitHub habilita descarga de directorios en el futuro, se podrá usar; hoy la forma fiable de obtener la carpeta completa es descargar el repositorio y extraerlo.
+## 2. Identifica tu consola antes de elegir una ruta
 
-## Qué contiene
+En la PS3 abre **Ajustes → Ajustes del sistema → Información del sistema** y apunta la versión exacta del software. No confundas firmware instalado con firmware mínimo de fábrica (MinVerChk).
 
-- `01_LIBERACION/`: selector y enlaces a exploits/herramientas web.
-- `02_COPIAS_Y_DIAGNOSTICO/`: instrucciones para NAND, comprobación y recuperación.
-- `03_FIRMWARE/`: guía para obtener el PUP correcto desde fuente fiable; no incluye PUP.
-- `04_APLICACIONES/`: script para descargar PKG homebrew oficiales y sus hashes, más enlaces a aplicaciones opcionales.
+Para este kit, el caso principal es:
 
-## Caso CECHG04
+| Dato | CECHG04 |
+|---|---|
+| Familia | FAT |
+| Flash | **NAND** |
+| CFW tradicional | Compatible |
+| Ruta habitual | CFW, según firmware actual |
+| Lector Blu-ray | Avería conocida; falta diagnosticar si afecta solo al mecanismo o también a la controladora |
 
-La CECHG04 es FAT con NAND y admite CFW tradicional. No selecciones NOR. Antes de parchear, conoce el firmware instalado y prepara un dump NAND completo y verificado. La avería del lector Blu-ray no demuestra por sí sola que necesites NoBD.
+Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), detente y confirma el hardware real.
 
-## Importante
+## 3. Selector: sigue solo una ruta
 
-Los exploits web necesitan conexión a Internet y se abren desde el navegador de la PS3; no se instalan como PKG. El script de aplicaciones se ejecuta en Linux/Termux con conexión a Internet, no dentro de la PS3. Los PKG también pueden descargarse manualmente desde sus enlaces oficiales.
+| Firmware instalado | Ruta que debes abrir | Qué hacer |
+|---|---|---|
+| 3.55 o inferior | Ruta A | CFW CEX directo compatible. No necesitas exploit web para parchear la flash. |
+| 3.56–4.74 | Ruta B1 | No improvises una actualización. Consulta la transición admitida para la versión exacta antes de instalar firmware. |
+| 4.75–4.92 | Ruta B2 | PS3 Toolset clásico (si está operativo y admite esa versión), respaldo NAND y comprobación antes de parchear. |
+| 4.93 | Ruta B3 | Método específico 4.93: ps3tool.com o Flash Writer 4.93/HFW 4.93.1. Son métodos distintos; no mezcles sus archivos ni pasos. |
+| Superior o sin soporte confirmado | DETENERSE | No actualizar ni escribir flash hasta que exista una ruta verificada. |
 
-No se incluyen juegos comerciales, DLC, licencias RAP/RIF, credenciales, dumps de otras consolas, claves, PUP de Sony ni CFW/HFW. Los catálogos externos pueden contener enlaces de terceros que Cartucho Dorado no controla ni certifica.
+**Importante para CECHG04:** seleccionar siempre NAND cuando la herramienta pregunte por el tipo de flash. Nunca NOR.
+
+**No actualices a 4.93 solo por tener la versión más nueva.** Si estás en 4.92 o inferior, no cambies de firmware sin comprobar primero qué método ofrece menos riesgo y está confirmado para tu versión. PS3 Toolset clásico llega hasta 4.92; para 4.93 se necesita el método específico documentado.
+
+## 4. Orden obligatorio de trabajo
+
+1. **Diagnóstico:** confirmar modelo, firmware instalado y estado general. Ejecutar MinVerChk solo para conocer el mínimo de fábrica si hace falta.
+2. **Elegir ruta:** A, B1, B2 o B3. No ejecutar dos rutas a la vez.
+3. **Preparar recuperación:** mando USB funcional, alimentación estable y acceso a Recovery/Safe Mode.
+4. **Respaldar NAND:** crear dump completo de esta consola, guardar dos copias fuera de ella y calcular SHA-256.
+5. **Verificar NAND:** comprobar el dump con PyPS3Checker. Si hay errores, advertencias relevantes, tamaño incorrecto o copias distintas, PARAR. No parchear.
+6. **Parchear e instalar CFW:** seguir la guía exacta del método y firmware elegidos. No usar archivos de otra PS3.
+7. **Primer arranque:** comprobar que XMB inicia correctamente y que la versión de CFW corresponde al paquete elegido.
+8. **Instalar solo las aplicaciones elegidas:** usar la sección 04. No instalar HEN encima de una ruta CFW ni aplicaciones incompatibles con el entorno.
+9. **Diagnosticar el lector:** no elegir CFW NoBD solo porque la consola no lea discos. Primero distinguir lente/mecanismo de controladora Blu-ray.
+10. **Recuperar contenido propio:** utilizar copias de seguridad de juegos físicos que poseas y contenido digital adquirido con tu cuenta. No descargar juegos comerciales de catálogos no autorizados.
+
+## 5. Qué hay en cada carpeta
+
+- `01_LIBERACION/`: selector de herramientas web. PS3 Toolset, ps3tool.com y Flash Writer son herramientas de navegador, no PKG instalables desde USB.
+- `02_COPIAS_Y_DIAGNOSTICO/`: respaldo, validación y recuperación.
+- `03_FIRMWARE/`: instrucciones para obtener el PUP adecuado. No instales un PUP por estar dentro de una carpeta: debe coincidir con modelo, región, tipo CEX y método.
+- `04_APLICACIONES/`: PKG homebrew y script para descargarlos/verificar hashes. Instala solo lo que necesites y sea compatible con tu CFW/HEN.
+- `05_HERRAMIENTAS_ADICIONALES/`: utilidades auxiliares; revisa su README y compatibilidad.
+
+## 6. Aplicaciones: orden recomendado tras liberar
+
+No son necesarias para liberar la consola. Una vez que el CFW arranque correctamente:
+
+1. **webMAN MOD**: gestión de juegos, temperaturas y funciones Cobra; opcional.
+2. **IRISMAN**: gestor alternativo; instalar solo una versión compatible con tu firmware.
+3. **Apollo Save Tool**: gestión y respaldo de partidas; opcional.
+4. **PKGi**: cliente de contenido. Úsalo únicamente con contenido que tengas derecho a descargar; los catálogos y servidores externos no están controlados por este proyecto.
+5. **Movian / RetroArch**: opcionales, según uso y compatibilidad.
+
+No instales todos por obligación. Para una primera puesta en marcha, prioriza un gestor y Apollo; añade el resto después de probar estabilidad.
+
+## 7. Seguridad: condiciones para detenerse
+
+- No escribir NAND sin dump completo y validado.
+- No usar NAND/NOR, PUP, parches ni dumps de otra consola.
+- No mezclar PS3 Toolset clásico, ps3tool.com y Flash Writer: tienen flujos diferentes.
+- No apagar ni desenchufar durante una lectura/escritura de flash o instalación de firmware.
+- No seleccionar NoBD sin diagnosticar la placa lógica Blu-ray.
+- Si la herramienta muestra una versión no admitida, un error de lectura o instrucciones distintas de esta guía, detenerse y revisar fuentes actuales.
+
+## 8. Licencias, terceros y contenido
+
+Las aplicaciones son proyectos independientes y conservan sus propias licencias. Este kit no garantiza ni controla catálogos, listas, plugins, servidores o archivos aportados por terceros. El usuario debe comprobar la procedencia, licencia y derechos de cada contenido. La propiedad de un disco físico no autoriza automáticamente cualquier descarga externa.
+
+No se distribuyen juegos comerciales, DLC, RAP/RIF, credenciales, claves, dumps de consolas, firmware Sony ni firmware personalizado de terceros. Los binarios que no puedan redistribuirse legalmente se obtienen desde la publicación oficial del autor.
+
+## 9. Fuentes que debes comprobar el día de uso
+
+- PS3Xploit Team: https://www.ps3xploit.me/
+- PS3 Toolset clásico: https://www.ps3toolset.com/
+- Herramienta web 4.93: https://ps3tool.com/
+- Guía CFW y advertencias NAND: https://consolemods.org/wiki/PS3:Installing_CFW
+- Guía PS3 Toolset: https://consolemods.org/wiki/PS3:PS3_Toolset
+- PS3HEN oficial: https://github.com/PS3Xploit/PS3HEN
+
+---
+
+**Regla de oro:** primero identificar, después respaldar, luego verificar y solo entonces modificar. Si no sabes qué ruta te corresponde, no instales nada todavía.
