@@ -108,3 +108,9 @@ La Ruta B ahora separa expresamente 4.92 de 4.93: Flash Writer 4.93 requiere HFW
 - [HEN route](docs/en/HEN-ROUTE.md)
 - [Safety and recovery](docs/en/SAFETY.md)
 
+
+
+## Contribuir
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para añadir modelos, diagnósticos y rutas con fuentes verificables.
+
+**Contenido del paquete:** el ZIP incluye documentación y PKG homebrew fijados a versiones concretas. Los PUP de CFW/HFW no se redistribuyen; cada subruta enlaza la descarga y el hash de referencia. No contiene juegos comerciales ni licencias.
