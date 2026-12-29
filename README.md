@@ -50,6 +50,7 @@ Las aplicaciones homebrew son proyectos de terceros y conservan sus propias lice
 
 - [Catálogo por modelo, firmware y enlaces de descarga](docs/CATALOGO-MODELOS-FIRMWARE-DESCARGAS.md)
 - [Ficha completa CECHG04 — primer modelo documentado](docs/modelos/CECHG04.md)
+- [Paquete único completo para CECHG04](docs/PAQUETE-CECHG04.md)
 - [Ficha de identificación rápida](docs/FICHA-ARRANQUE-RAPIDO.md)
 - [Matriz de modelos CECH y memoria flash](docs/MATRIZ-MODELOS-CECH.md)
 - [Matriz de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md)
