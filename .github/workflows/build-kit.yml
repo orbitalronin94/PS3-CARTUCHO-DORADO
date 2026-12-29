@@ -50,6 +50,19 @@ jobs:
           test "$(find USB/04_APLICACIONES -maxdepth 1 -type f -name '*.pkg' | wc -l)" -ge 3
           test -s USB/04_APLICACIONES/SHA256SUMS.txt
 
+      - name: Download offline diagnostics and additional official resources
+        run: |
+          set -euo pipefail
+          sh USB/05_HERRAMIENTAS_ADICIONALES/descargar-recursos.sh
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/PS3HEN_offline.zip
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/PyPS3checker-standalone.zip
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/IRISMAN_4.91.pkg
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/ManaGunZ_v1.41.pkg
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/MinVerChk.zip
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/index.html
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/flash493.P3T
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/SHA256SUMS.local.txt
+
       - name: Build plug-and-play USB folder
         run: |
           set -euo pipefail
