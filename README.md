@@ -112,6 +112,9 @@ La Ruta B ahora separa expresamente 4.92 de 4.93: Flash Writer 4.93 requiere HFW
 
 
 
+## Preparación rápida
+- [Ficha de arranque rápido](docs/FICHA-ARRANQUE-RAPIDO.md): modelo, firmware, mando, lector y selección de ruta en una sola hoja.
+
 ## Contribuir
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para añadir modelos, diagnósticos y rutas con fuentes verificables.
 
