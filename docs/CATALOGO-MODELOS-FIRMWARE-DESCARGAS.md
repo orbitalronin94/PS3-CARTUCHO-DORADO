@@ -47,9 +47,9 @@ El firmware por sí solo no determina CFW/HEN: primero debe ser un modelo compat
 | Firmware instalado | Ruta orientativa en modelos CFW-compatibles | Guía y recursos |
 |---|---|---|
 | 3.55 o inferior | CFW directo (Ruta A) | [Ruta A](../RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md) |
-| 3.56–4.91 | CFW con método de parcheo compatible (Ruta B) | [Subruta 3.56–4.91](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/3.56-4.91/README.md) |
-| 4.92 | Verificar método y herramientas específicas de 4.92 | [Subruta 4.92](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.92/README.md) |
-| 4.93 | Verificar método y herramientas específicas de 4.93; no reutilizar paquetes de 4.92 | [Subruta 4.93](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.93/README.md) |
+| 3.56–4.74 | Comprobar método de transición para el firmware exacto | [Subruta 3.56–4.91](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/3.56-4.91/README.md) |
+| 4.75–4.92 | PS3 Toolset, si el servicio admite la versión exacta | [Subruta 4.92](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.92/README.md) |
+| 4.93 | ps3tool.com o Flash Writer 4.93 con HFW 4.93.1, según método | [Subruta 4.93](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.93/README.md) |
 | Otro / desconocido | No asumir compatibilidad | [Fuentes y matriz de modelos](MATRIZ-MODELOS-CECH.md) |
 
 En modelos HEN, usa la [guía HEN](RUTA-HEN.md) y comprueba la versión exacta de HFW/firmware soportada por la herramienta vigente. No fuerces la Ruta B en una consola no compatible con CFW.
