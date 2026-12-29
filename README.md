@@ -88,3 +88,12 @@ El ZIP completo se genera mediante GitHub Actions. Consulta [cómo construirlo](
 - Modo de uso deseado: principalmente offline; conectar a Internet solo cuando una herramienta o descarga concreta lo requiera. No hace falta iniciar sesión en PSN.
 
 **Principio del Cartucho Dorado:** primero entender, después respaldar, luego modificar. Nunca al revés.
+
+
+## Compatibilidad por modelo y nuevos casos
+- [Matriz de modelos CECH y CFW/HEN/NAND/NOR](docs/MATRIZ-MODELOS-CECH.md)
+- [Sin mando USB funcional](CASOS/NO-HAY-MANDO-USB.md)
+- [Con CFW o HEN ya instalado](CASOS/CONSOLA-EN-CFW-O-HEN.md)
+- [Recuperación y errores](CASOS/RECUPERACION-Y-ERRORES.md)
+
+La Ruta B ahora separa expresamente 4.92 de 4.93: Flash Writer 4.93 requiere HFW 4.93.1 y no debe reutilizarse en firmwares anteriores.
