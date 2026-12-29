@@ -36,7 +36,7 @@ La identificación CECHG04 debe coincidir con la etiqueta y con el hardware real
 
 CECHG04 admite CFW. Si el firmware instalado es 3.55 o inferior, la guía de instalación contempla instalar CFW CEX compatible directamente desde USB, sin usar el exploit web de la Ruta B.
 
-- Guía del proyecto: [Ruta A](../RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md).
+- Guía del proyecto: [Ruta A](../../RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md).
 - Procedimiento de referencia: [ConsoleMods — Installing CFW](https://consolemods.org/wiki/PS3:Installing_CFW).
 - Firmware y variantes: [ConsoleMods — Firmwares](https://consolemods.org/wiki/PS3:Firmwares).
 
@@ -48,7 +48,7 @@ Antes de instalar: verificar que el PUP corresponde a CEX, a la versión escogid
 
 No hay un único procedimiento seguro para todo este rango. La documentación de instalación de CFW indica que, en firmwares anteriores al rango soportado por el exploit web moderno, puede ser necesario actualizar a una versión intermedia compatible. La versión y el orden exactos deben salir de la guía vigente, no de una actualización improvisada.
 
-- Guía del proyecto: [Ruta B — 3.56 a 4.91](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/3.56-4.91/README.md).
+- Guía del proyecto: [Ruta B — 3.56 a 4.91](../../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/3.56-4.91/README.md).
 - Referencia: [ConsoleMods — Installing CFW](https://consolemods.org/wiki/PS3:Installing_CFW).
 - Tabla de firmware: [ConsoleMods — Firmwares](https://consolemods.org/wiki/PS3:Firmwares).
 
@@ -60,8 +60,8 @@ No hay un único procedimiento seguro para todo este rango. La documentación de
 
 Para consolas CFW-compatibles, ConsoleMods documenta PS3 Toolset para 4.75–4.92 OFW/HFW. La disponibilidad del servicio y el soporte de la versión exacta deben comprobarse el mismo día del procedimiento.
 
-- Guía del proyecto: [Ruta B](../RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md).
-- Subruta 4.92: [Guía 4.92](../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.92/README.md).
+- Guía del proyecto: [Ruta B](../../RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md).
+- Subruta 4.92: [Guía 4.92](../../RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/4.92/README.md).
 - Referencia: [ConsoleMods — Installing CFW](https://consolemods.org/wiki/PS3:Installing_CFW).
 - Herramienta: [PS3 Toolset](https://www.ps3toolset.com/).
 
@@ -88,7 +88,7 @@ Hay dos referencias documentadas para el entorno 4.93. No son intercambiables co
 
 PS3HEN admite todas las familias PS3, incluida una CECHG04, pero esta consola sí es CFW-compatible. Por tanto, HEN se documenta como alternativa deliberada, no como paso previo ni como complemento que haya que instalar antes del CFW.
 
-- [Guía HEN del proyecto](../RUTA_C_HEN_MODELOS_NO_COMPATIBLES/README.md).
+- [Guía HEN del proyecto](../../RUTA_C_HEN_MODELOS_NO_COMPATIBLES/README.md).
 - [Repositorio oficial PS3HEN](https://github.com/PS3Xploit/PS3HEN).
 - [Portal PS3Xploit](https://www.ps3xploit.me/).
 - [Compatibilidad de PS3HEN 3.6.0](https://github.com/PS3Xploit/PS3HEN/blob/master/README.md).
