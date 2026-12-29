@@ -4,7 +4,7 @@
 
 ## Por qué existe este proyecto
 
-Este repositorio nace de una historia muy concreta: una PS3 FAT CECHG04 que lleva poco más de un año conmigo y que, por culpa de su lector averiado, apenas he podido disfrutar como consola. En vez de dejarla aparcada, la idea es darle una segunda vida: liberarla de forma responsable, instalar homebrew, probar herramientas, aprender cómo funciona por dentro y convertirla en una pequeña máquina de cacharreo.
+Este repositorio nace de una historia muy concreta: una PS3 FAT CECHG04 que compré en 2010. Apenas estuvo un año en servicio antes de que el lector se estropeara, y desde entonces se quedó sin poder disfrutarse como consola. Ahora, tantos años después, la idea es intentar darle una segunda vida: liberarla de forma responsable, instalar homebrew, probar herramientas, aprender cómo funciona por dentro y convertirla en una pequeña máquina de cacharreo. Si conseguimos recuperarla, por fin tendrá una utilidad después de tantos años parada.
 
 El nombre **Cartucho Dorado** representa precisamente eso: un kit preparado con cuidado, que permita recuperar el valor de la consola sin jugar a la ruleta rusa con su firmware.
 
