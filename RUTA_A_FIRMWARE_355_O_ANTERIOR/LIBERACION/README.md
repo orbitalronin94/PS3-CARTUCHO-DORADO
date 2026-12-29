@@ -4,7 +4,7 @@
 Firmware actual 3.55 o inferior, consola retail CFW-compatible. En este caso se omite el exploit de parcheo de flash y se instala CFW como actualización normal, según la guía vigente.
 
 ## PUP previsto para el perfil retail CEX
-- Familia de CFW de referencia: **Evilnat 4.93 Cobra 8.5 PEX**, variante retail.
+- Familia de CFW de referencia: **Evilnat 4.93 Cobra 8.5 CEX**, variante retail.
 - Fuente de referencia y descarga: https://consolemods.org/wiki/PS3:Firmwares
 - Guía de instalación: https://consolemods.org/wiki/PS3:Installing_CFW
 - NoBD/NoBT: **no seleccionar** salvo diagnóstico confirmado de placa lógica Blu-ray o Bluetooth averiada. Una lente que no lee discos no demuestra una avería de la placa lógica.
