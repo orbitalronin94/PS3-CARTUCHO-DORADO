@@ -10,6 +10,10 @@ El nombre **Cartucho Dorado** representa precisamente eso: un kit preparado con 
 
 No es una tienda de juegos piratas ni un instalador mágico. Es un proyecto comunitario y documentado para sacar partido a la PS3 con software libre, homebrew, demos y contenido distribuido legalmente.
 
+## Repositorio multirruta: firmware + casuística
+
+El proyecto no se limita a una sola avería ni a una sola familia de PS3. Se organiza por firmware y por estado de hardware/software. Cada carpeta de firmware incluye una copia autónoma de las guías comunes y de las casuísticas, de modo que no tengas que salir de esa carpeta para encontrar el resto del kit. Consulta la [matriz de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md) y las [guías por avería/modelo](CASOS/README.md). Las rutas de firmware no sustituyen la comprobación del modelo, NAND/NOR, lector/controladora BD, Wi-Fi/Bluetooth y estado CFW/HEN.
+
 ## Dos rutas de firmware: elige solo después de comprobarlo
 
 La primera decisión es el firmware que muestra la consola en **Ajustes → Ajustes del sistema → Información del sistema**:
@@ -66,6 +70,11 @@ El ZIP completo se genera mediante GitHub Actions. Consulta [cómo construirlo](
 - [Preparar USB e instalar](docs/USB-SETUP.md)
 - [Fuentes](docs/FUENTES.md)
 - [Limitaciones](docs/CONTENIDO-Y-LIMITACIONES.md)
+- [Matriz multirruta de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md)
+- [Casos de hardware y software](CASOS/README.md)
+- [Lector Blu-ray averiado](CASOS/LECTOR-BD-AVERIADO.md)
+- [Identificación de consola](CASOS/IDENTIFICACION-CONSOLA.md)
+- [CFW, HEN y NoBD](CASOS/CFW-HEN-NOBD.md)
 
 ## Equipo objetivo
 
