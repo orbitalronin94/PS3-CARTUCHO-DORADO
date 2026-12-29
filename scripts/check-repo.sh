@@ -26,6 +26,12 @@ required=(
   CASOS/RECUPERACION-Y-ERRORES.md
   scripts/build-kit.sh
   CONTRIBUTING.md
+  USB/LEEME-USB.md
+  USB/01_LIBERACION/EXPLOITS-WEB.md
+  USB/02_COPIAS_Y_DIAGNOSTICO/LEEME.md
+  USB/03_FIRMWARE/LEEME.md
+  USB/04_APLICACIONES/LEEME.txt
+  USB/04_APLICACIONES/descargar-homebrew.sh
   docs/en/MODEL-MATRIX.md
   docs/en/CFW-ROUTES.md
   docs/en/HEN-ROUTE.md
@@ -39,6 +45,7 @@ for file in "${required[@]}"; do
 done
 
 bash -n scripts/build-kit.sh
+bash -n USB/04_APLICACIONES/descargar-homebrew.sh
 grep -q '4.93.1 CEX' RUTA_C_HEN_MODELOS_NO_COMPATIBLES/LIBERACION/README.md
 grep -q 'Flash Writer' RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/README.md
 grep -q '3.55 o inferior' RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md
