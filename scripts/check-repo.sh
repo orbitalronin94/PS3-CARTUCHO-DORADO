@@ -5,6 +5,7 @@ cd "$ROOT"
 
 required=(
   README.md
+  README.en.md
   docs/MATRIZ-DE-CASUISTICAS.md
   docs/MATRIZ-MODELOS-CECH.md
   docs/LIBERACION-PUP.md
@@ -24,6 +25,10 @@ required=(
   CASOS/RECUPERACION-Y-ERRORES.md
   scripts/build-kit.sh
   CONTRIBUTING.md
+  docs/en/MODEL-MATRIX.md
+  docs/en/CFW-ROUTES.md
+  docs/en/HEN-ROUTE.md
+  docs/en/SAFETY.md
 )
 for file in "${required[@]}"; do
   if [[ ! -s "$file" ]]; then
