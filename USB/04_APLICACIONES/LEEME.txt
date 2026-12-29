@@ -1,0 +1,22 @@
+APLICACIONES HOMEBREW — CARTUCHO DORADO
+
+Los instaladores base se descargan desde las Releases oficiales fijadas a una versión concreta:
+- PKGi PS3 1.5.0
+- webMAN MOD 1.47.50
+- Apollo Save Tool 2.5.0
+
+En Linux/Termux, ejecuta:
+  sh descargar-homebrew.sh
+
+El script descarga los tres PKG y verifica sus SHA-256. Necesita conexión a Internet, curl y sha256sum.
+
+Aplicaciones adicionales (descarga manual y compatibilidad por comprobar):
+- IRISMAN 4.91.2: https://github.com/aldostools/IRISMAN/releases/tag/4.91
+  El upstream publica soporte 4.91; no se declara validado para 4.93.
+- Movian: https://apps.movian.eu/
+- RetroArch PSX CE: https://github.com/crystalct/RetroArch_PSX_CE/releases
+- PyPS3tools (PC, no PS3): https://github.com/littlebalup/PyPS3tools
+
+No instales todo por sistema. Comprueba si tu entorno es CFW o HEN y las notas del autor.
+No se incluyen juegos comerciales, DLC, RAP/RIF, catálogos de juegos ni credenciales.
+PKGi es un cliente de catálogos: no certifica los derechos ni la seguridad de los enlaces externos.
