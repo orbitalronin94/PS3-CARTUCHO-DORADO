@@ -48,6 +48,7 @@ Las aplicaciones homebrew son proyectos de terceros y conservan sus propias lice
 
 ## Documentación principal
 
+- [Catálogo por modelo, firmware y enlaces de descarga](docs/CATALOGO-MODELOS-FIRMWARE-DESCARGAS.md)
 - [Ficha de identificación rápida](docs/FICHA-ARRANQUE-RAPIDO.md)
 - [Matriz de modelos CECH y memoria flash](docs/MATRIZ-MODELOS-CECH.md)
 - [Matriz de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md)
