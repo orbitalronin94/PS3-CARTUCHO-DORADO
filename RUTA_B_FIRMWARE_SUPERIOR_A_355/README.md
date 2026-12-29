@@ -1,45 +1,35 @@
 # RUTA B — Firmware superior a 3.55
 
-Esta ruta es para una CECHG04 cuyo **Software del sistema actual** sea superior a 3.55.
+Esta ruta se aplica solo después de comprobar que el modelo es compatible con CFW tradicional. En Slim 25xx hay que comprobar el mínimo de fábrica; CECH-30xx y Super Slim deben ir por la ruta HEN, no por esta.
 
-## Qué significa
+## Subrutas por firmware actual
 
-En una FAT compatible, estar por encima de 3.55 no elimina automáticamente la posibilidad de CFW. Antes hay que habilitar la instalación de CFW mediante un método de parcheo de flash que sea compatible con el firmware exacto.
+- **3.56–4.74:** no actualices por intuición. Comprueba el método y la versión de herramienta que ConsoleMods documenta para ese firmware exacto. Si el método requiere pasar a firmware intermedio, sigue únicamente el orden vigente para esa versión.
+- **4.75–4.91:** PS3 Toolset/PS3Xploit según el firmware exacto y disponibilidad del servicio. No mezcles parches de otra versión.
+- **4.92:** la referencia actual es bgtoolset/PS3 Toolset cuando esté operativo y cubra el firmware. No uses Flash Writer 4.93: su paquete es específico de HFW 4.93.1.
+- **4.93:** la ruta documentada por Evilnat usa HFW 4.93.1 y Flash Writer 4.93. Antes de empezar, lee la guía de Flash Writer y confirma el modelo, mínimo de fábrica y tipo de flash.
+- **Superior a 4.93 o firmware sin herramienta confirmada:** detenerse.
 
-## Identifica el subrango
+## Para todas las subrutas
+1. Confirma el modelo CECH completo y CFW-compatibilidad.
+2. Confirma firmware actual, no el mínimo de fábrica.
+3. Identifica NAND/NOR con una fuente fiable.
+4. Prepara USB FAT32/MBR, mando USB funcional y alimentación estable.
+5. Crea dump completo y verifica su integridad antes de cualquier parcheo.
+6. Usa únicamente la herramienta compatible con el firmware exacto.
+7. Instala CFW retail compatible después del parcheo.
 
-- **3.56–4.74:** las herramientas web actuales pueden exigir primero un firmware intermedio compatible. No elijas HFW/OFW ni actualices sin seguir la guía vigente para tu versión exacta.
-- **4.75–4.92:** ConsoleMods indica soporte para PS3 Toolset clásico en este rango, sujeto a que el servicio esté operativo.
-- **4.93:** ConsoleMods documenta ps3tool.com / Flash Writer como método alternativo. En consolas NAND hay una particularidad importante: después del parcheo puede entrar en Safe Mode hasta reinstalar el firmware. No avances sin comprender y preparar la recuperación.
-- **Superior a lo que cubran las herramientas vigentes:** detente; espera una actualización de herramientas o consulta a un técnico con flasher NAND.
+## Particularidad CECHG04
+CECHG04 es FAT NAND. Nunca selecciones NOR. En el procedimiento 4.93 NAND puede haber un reinicio a Safe Mode después del parcheo; prepara mando USB y el procedimiento de recuperación antes de empezar.
 
-## Requisitos
-
-- Conexión a Internet durante el uso de la herramienta web.
-- Navegador de PS3 preparado según la guía.
-- USB FAT32/MBR.
-- PyPS3Checker en el ordenador.
-- Alimentación estable.
-- Dump NAND completo, verificado y guardado en dos ubicaciones antes de escribir ningún parche.
-
-## Orden obligatorio
-
-1. Confirma el firmware exacto.
-2. Abre la guía ConsoleMods actualizada y comprueba el método específico para esa versión.
-3. Identifica el tipo de flash: CECHG04 = NAND.
-4. Crea y verifica el dump NAND.
-5. Solo si todas las comprobaciones pasan, ejecuta el método de parcheo documentado.
-6. Instala un CFW compatible siguiendo la guía oficial del proyecto.
-
-## Seguridad
-
-La escritura de NAND puede dejar la consola inutilizable si se hace mal. No pruebes herramientas al azar, no uses un dump ajeno y no selecciones NOR. Si la guía de tu firmware no coincide exactamente con lo que ves en pantalla, cancela.
+## NoBD / NoBT
+NoBD solo si se confirma problema de placa lógica Blu-ray o ausencia/desconexión que requiera esa variante. Una lente que no lee discos no basta. NoBT solo si Bluetooth está averiado. No selecciones ambas variantes sin diagnóstico.
 
 ## Fuentes
-
+- https://consolemods.org/wiki/PS3:Getting_Started
 - https://consolemods.org/wiki/PS3:Installing_CFW
 - https://consolemods.org/wiki/PS3:PS3_Toolset
-- https://ps3tool.com/
-- https://ps3.projects.regdev.me/flashdumper/index_nand.html
+- https://www.psx-place.com/resources/ps3xploit-flash-writer-4-93-hfw-req.1691/
+- https://consolemods.org/wiki/PS3:Firmwares
 
-**Si tu firmware es 3.55 o inferior, usa la Ruta A.**
+**Si tu modelo es CECH-30xx o Super Slim, no uses esta ruta: abre la guía HEN.**
