@@ -48,7 +48,7 @@ fetch_size "https://raw.githubusercontent.com/aldostools/flashwriter/$FLASH_COMM
 
 (
   cd "$HERE"
-  sha256sum PS3HEN_offline.zip PyPS3checker-standalone.zip IRISMAN_4.91.pkg ManaGunZ_v1.41.pkg MinVerChk.zip FLASH_WRITER_493/index.html FLASH_WRITER_493/flash493.P3T FLASH_WRITER_493/.htaccess > SHA256SUMS.local.txt
+  sha256sum PS3HEN_offline.zip PyPS3checker-standalone.zip IRISMAN_4.91.pkg ManaGunZ_Mod_build639.pkg MinVerChk.zip FLASH_WRITER_493/index.html FLASH_WRITER_493/flash493.P3T FLASH_WRITER_493/.htaccess > SHA256SUMS.local.txt
 )
 
 echo
