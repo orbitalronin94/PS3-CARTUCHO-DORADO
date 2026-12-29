@@ -8,7 +8,7 @@ Cada ruta de firmware debe contener una carpeta `LIBERACION/` con su manifiesto 
 - Casos NoBD/NoBT: se habilitan solo después de confirmar avería de la placa lógica BD o Bluetooth, no por síntomas ambiguos.
 
 ## Perfil de referencia para retail CEX CFW-compatible
-La documentación consultada recomienda Evilnat 4.93 Cobra 8.5; para retail se referencia la variante PEX. HFW 4.93.1 se usa como paso intermedio en la ruta de parcheo cuando proceda. Los modelos DEX y las consolas no compatibles con CFW requieren otra ruta y no deben recibir este PUP.
+La documentación consultada recomienda Evilnat 4.93 Cobra 8.5; para retail se referencia la variante CEX. HFW 4.93.1 se usa como paso intermedio en la ruta de parcheo cuando proceda. Los modelos DEX y las consolas no compatibles con CFW requieren otra ruta y no deben recibir este PUP.
 
 ## Descarga y verificación
 - Índice de firmwares y variantes: https://consolemods.org/wiki/PS3:Firmwares
