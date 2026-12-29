@@ -19,11 +19,17 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout latest main state
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download latest source archive
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://codeload.github.com/orbitalronin94/PS3-CARTUCHO-DORADO/zip/refs/heads/main \
+            --output source.zip
+          mkdir source
+          unzip -q source.zip -d source
+          SOURCE_DIR="$(find source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SOURCE_DIR"
+          cp -a "$SOURCE_DIR/." .
 
       - name: Install packaging tools
         run: sudo apt-get update && sudo apt-get install -y zip curl
@@ -56,6 +62,9 @@ jobs:
             PS3_CARTUCHO_DORADO_FULL.zip \
             PS3_CARTUCHO_DORADO_RUTA_A.zip \
             PS3_CARTUCHO_DORADO_RUTA_B.zip \
+            PS3_CARTUCHO_DORADO_RUTA_C_HEN.zip \
             PS3_CARTUCHO_DORADO_PACKAGES.sha256 \
+            --repo orbitalronin94/PS3-CARTUCHO-DORADO \
+            --target main \
             --title "Cartucho Dorado ${GITHUB_REF_NAME}" \
             --notes "Paquete generado automáticamente. Incluye el kit completo y tres ZIP autónomos: Ruta A, Ruta B y Ruta C HEN. Los PKG se obtienen de Releases oficiales fijadas a versiones concretas. No incluye CFW/HFW PUP ni juegos comerciales; consulta cada manifiesto antes de instalar."
