@@ -40,7 +40,7 @@ download_pkg "https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/ap
 cat > "$STAGE/04_PKGS/LEEME.txt" <<'EOF'
 INSTALADORES HOMEBREW INCLUIDOS
 ===============================
-pkgi-ps3_v1.5.0.pkg — PKGi PS3, upstream buc anero/pkgi-ps3, GPL-3.0.
+pkgi-ps3_v1.5.0.pkg — PKGi PS3, upstream bucanero/pkgi-ps3, GPL-3.0.
 webMAN_MOD_1.47.50_Installer.pkg — webMAN MOD, upstream aldostools/webMAN-MOD.
 apollo-ps3_v2.5.0.pkg — Apollo Save Tool, upstream bucanero/apollo-ps3, GPL-3.0.
 
