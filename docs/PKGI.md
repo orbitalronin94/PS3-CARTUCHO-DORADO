@@ -1,10 +1,19 @@
 # PKGi PS3 — tienda de homebrew y contenido autorizado
 
-PKGi PS3 permite buscar, filtrar y seleccionar paquetes para descargarlos directamente en la PS3. Necesita una base de datos configurada; no incluye por sí mismo un catálogo legal universal.
+**Versión fijada por el empaquetador: v1.5.0.** El activo se obtiene de la Release oficial:
+https://github.com/bucanero/pkgi-ps3/releases/tag/v1.5.0
 
-Proyecto original: https://github.com/bucanero/pkgi-ps3
+PKGi PS3 permite buscar, filtrar y seleccionar paquetes para descargarlos directamente en la PS3. Tiene traducción española y puede descargar/instalar archivos PKG. La versión 1.5.0 incorpora mejoras de descargas en segundo plano (requiere Cobra/Mamba/PS3HEN con PS3MAPI para que empiecen inmediatamente).
 
-## Qué fuentes puedes configurar en este kit
+## Requisito de base de datos
+
+PKGi no proporciona por sí mismo un catálogo legal universal. La base de datos se configura en:
+`/dev_hdd0/game/NP00PKGI3/USRDIR`
+
+Sigue el README oficial para el formato exacto y los nombres de bases adicionales:
+https://github.com/bucanero/pkgi-ps3
+
+## Fuentes permitidas para este kit
 
 - Homebrew cuyo autor permita redistribución.
 - Demos publicadas gratuitamente por sus titulares.
@@ -14,15 +23,4 @@ Proyecto original: https://github.com/bucanero/pkgi-ps3
 
 No configures listas que distribuyan juegos comerciales, DLC, licencias o material protegido sin autorización. Ser propietario de un disco no convierte automáticamente en autorizada una descarga desde un tercero.
 
-## Configuración
-
-Sigue la documentación del repositorio PKGi para la versión exacta que instales. Allí se explican la ubicación de los archivos de base de datos, el formato CSV y la actualización de catálogos. No copies URLs de listas aleatorias.
-
-Antes de añadir una fuente:
-1. Comprueba quién la publica.
-2. Lee la licencia y los permisos de redistribución.
-3. Comprueba que el dominio es el oficial.
-4. Verifica que el paquete es para PS3.
-5. Si no puedes verificarlo, no lo añadas.
-
-Este repositorio no incluye una base de datos con enlaces de descarga preconfigurados. Así evitamos publicar fuentes no autorizadas o que dejen de funcionar.
+Antes de añadir una fuente, comprueba responsable, licencia, dominio, URL y compatibilidad PS3. Si no puedes verificarlo, no la añadas.
