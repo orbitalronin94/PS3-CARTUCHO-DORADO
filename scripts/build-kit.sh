@@ -28,6 +28,12 @@ fetch "https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps
 cp "$ROOT/README.md" "$STAGE/README.md"
 cp -R "$ROOT/docs" "$STAGE/docs"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE"
+cp -R "$ROOT/RUTA_A_FIRMWARE_355_O_ANTERIOR" "$STAGE/01_RUTA_A_FIRMWARE_355_O_ANTERIOR"
+cp -R "$ROOT/RUTA_B_FIRMWARE_SUPERIOR_A_355" "$STAGE/02_RUTA_B_FIRMWARE_SUPERIOR_A_355"
+cp -R "$ROOT/CASOS" "$STAGE/CASOS"
+cp "$ROOT/docs/MATRIZ-DE-CASUISTICAS.md" "$STAGE/docs/"
+cp "$ROOT/docs/MATRIZ-MODELOS-CECH.md" "$STAGE/docs/"
+cp "$ROOT/docs/LIBERACION-PUP.md" "$STAGE/docs/"
 
 # Build a tiny PKGi application catalogue containing only the three PKGs
 # bundled in this kit. Empty contentid/rap fields are permitted by PKGi's
@@ -81,5 +87,8 @@ EOF
 
 cd "$ROOT/dist"
 zip -qr "$ROOT/PS3_CARTUCHO_DORADO_FULL.zip" "PS3_CARTUCHO_DORADO"
-(cd "$ROOT" && sha256sum "PS3_CARTUCHO_DORADO_FULL.zip" > "PS3_CARTUCHO_DORADO_FULL.zip.sha256")
-echo "Package ready: $ROOT/PS3_CARTUCHO_DORADO_FULL.zip"
+# Standalone route archives: each includes its own docs, cases and release manifest.
+zip -qr "$ROOT/PS3_CARTUCHO_DORADO_RUTA_A.zip" "PS3_CARTUCHO_DORADO/01_RUTA_A_FIRMWARE_355_O_ANTERIOR" "PS3_CARTUCHO_DORADO/CASOS" "PS3_CARTUCHO_DORADO/docs" "PS3_CARTUCHO_DORADO/README.md"
+zip -qr "$ROOT/PS3_CARTUCHO_DORADO_RUTA_B.zip" "PS3_CARTUCHO_DORADO/02_RUTA_B_FIRMWARE_SUPERIOR_A_355" "PS3_CARTUCHO_DORADO/CASOS" "PS3_CARTUCHO_DORADO/docs" "PS3_CARTUCHO_DORADO/README.md"
+(cd "$ROOT" && sha256sum "PS3_CARTUCHO_DORADO_FULL.zip" "PS3_CARTUCHO_DORADO_RUTA_A.zip" "PS3_CARTUCHO_DORADO_RUTA_B.zip" > "PS3_CARTUCHO_DORADO_PACKAGES.sha256")
+echo "Packages ready: full kit + Ruta A + Ruta B"
