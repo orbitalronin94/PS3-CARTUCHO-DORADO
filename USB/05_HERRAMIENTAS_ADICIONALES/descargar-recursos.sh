@@ -8,7 +8,6 @@ mkdir -p "$HERE/FLASH_WRITER_493"
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Falta $1" >&2; exit 1; }; }
 need curl
 need sha256sum
-need md5sum
 need unzip
 
 fetch_size() {
@@ -35,9 +34,10 @@ fetch_size "https://raw.githubusercontent.com/littlebalup/PyPS3tools/$PYPS3_COMM
 unzip -t "$HERE/PyPS3checker-standalone.zip" >/dev/null
 
 fetch_size "https://github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg" "$HERE/IRISMAN_4.91.pkg" "25537488"
-fetch_size "https://github.com/Zarh/ManaGunZ/releases/download/1.41/ManaGunZ_v1.41.pkg" "$HERE/ManaGunZ_v1.41.pkg" "17779296"
-# MD5 is published by the ManaGunZ release author; SHA-256 is also recorded below.
-printf '%s  %s\n' "046cb58d5bd59cbfda7dc7f4e214c3cb" "$HERE/ManaGunZ_v1.41.pkg" | md5sum --check -
+# ManaGunZ Mod is a community fork designed for very large multi-system libraries.
+# Its author tested it on Evilnat 4.93 CFW; HEN is not tested. It replaces the original ManaGunZ.
+fetch_size "https://github.com/liquiddisc/ManaGunZ-Mod/releases/download/mod-build639/ManaGunZ_Mod_build639.pkg" "$HERE/ManaGunZ_Mod_build639.pkg" "209576480"
+printf '%s  %s\n' "b09fbe68602dfcbd8d9ea0a4af3d449fe8af548242fdd3efc3c2e8f27d807192" "$HERE/ManaGunZ_Mod_build639.pkg" | sha256sum --check -
 
 fetch_size "https://raw.githubusercontent.com/aldostools/flashwriter/$FLASH_COMMIT/minvercheck.zip" "$HERE/MinVerChk.zip" "6155"
 unzip -t "$HERE/MinVerChk.zip" >/dev/null
