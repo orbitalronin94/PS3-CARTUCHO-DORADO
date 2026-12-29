@@ -1,7 +1,6 @@
 name: New PS3 model or case
 description: Propose a model, firmware, installation route, or hardware diagnosis
 title: "[CASE] "
-labels: ["needs-triage"]
 body:
   - type: input
     id: model
