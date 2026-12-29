@@ -1,0 +1,54 @@
+name: New PS3 model or case
+description: Propose a model, firmware, installation route, or hardware diagnosis
+title: "[CASE] "
+labels: ["needs-triage"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Exact CECH model
+      description: Do not include serial numbers, MAC addresses, or personal identifiers.
+      placeholder: CECH-2504B
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Current firmware
+      placeholder: 4.93 OFW / unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: Current system state
+      options:
+        - OFW
+        - CFW
+        - HEN
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: Symptoms and exact errors
+      description: Paste exact error codes; avoid guessing the cause.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sources and evidence
+      description: Link primary sources, tool compatibility pages, and any reproducible test.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checks
+      options:
+        - label: I have not included serial numbers, MAC addresses, or private account data.
+          required: true
+        - label: I have identified unverified details as unknown rather than guessing.
+          required: true
