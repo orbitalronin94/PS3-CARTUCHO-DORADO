@@ -9,13 +9,15 @@
 - No actualices para “ponerte al día”.
 - MinVerChk informa de la versión mínima de fábrica; no sustituye al número de firmware actual.
 
-## Paso 2 — elegir método según firmware (referencia consultada 29-12-2026)
+## Paso 2 — elegir método según firmware (revisión 29-12-2026)
 
-- **3.55 o inferior:** la guía ConsoleMods indica que se puede instalar CFW compatible directamente como una actualización normal, tras confirmar el modelo y el archivo.
-- **3.56 a 4.74:** no improvises. Consulta el método de transición a una versión compatible con las herramientas de parcheo actuales; no instales OFW/HFW por intuición.
-- **4.75 a 4.92:** PS3 Toolset (bguerville) declara soporte en ese rango. Verifica que el servicio esté operativo antes de empezar.
-- **4.93:** PS3 Toolset clásico no soporta 4.93. ConsoleMods documenta ps3tool.com como herramienta web alternativa basada en ingeniería inversa del Toolset, con funciones aún no equivalentes. En consolas NAND con 4.93, la guía advierte que después de parchear la flash la consola puede arrancar siempre en Safe Mode hasta reinstalar el firmware. No avances sin haber leído la guía actualizada y tener preparado el procedimiento de recuperación.
-- **Fuera de los rangos documentados:** detente y espera a que se actualicen las herramientas o consulta una ruta de flasher hardware con un técnico experimentado.
+- **3.55 o inferior:** si el modelo es CFW-compatible, se puede instalar CFW retail compatible directamente como actualización local, siguiendo la guía vigente.
+- **3.56–4.91:** usa únicamente el método de parcheo compatible con esa versión exacta. La disponibilidad de PS3 Toolset/PS3Xploit ha cambiado; comprueba el rango vigente antes de abrir la herramienta.
+- **4.92:** la referencia es PS3 Toolset/bgtoolset cuando esté operativo y cubra esa versión. No uses el Flash Writer específico de 4.93.
+- **4.93:** la ruta documentada por Evilnat requiere HFW 4.93.1 y Flash Writer 4.93. El Flash Writer 4.93 no se debe reutilizar en firmwares anteriores. Revisa las notas específicas de NAND, porque el comportamiento de Safe Mode tras el parcheo puede requerir reinstalar firmware.
+- **Superior a 4.93 o sin herramienta confirmada:** detenerse.
+
+Para una consola retail CEX, selecciona el CFW CEX compatible. No elijas PEX, D-PEX, DEX, NoBD o NoBT sin una razón técnica documentada.
 
 ## Paso 3 — proteger NAND
 
@@ -36,5 +38,5 @@ Si ves un error inesperado, una advertencia de flash, un tamaño de dump incorre
 - ConsoleMods, guía CFW: https://consolemods.org/wiki/PS3:Installing_CFW
 - ConsoleMods, PS3 Toolset: https://consolemods.org/wiki/PS3:PS3_Toolset
 - PS3 Toolset clásico (4.75–4.92): https://www.ps3toolset.com/
-- Herramienta web alternativa ps3tool.com (4.80–4.93): https://ps3tool.com/
+- Herramienta web alternativa ps3tool.com (4.80–4.93): https://www.psx-place.com/resources/ps3xploit-flash-writer-4-93-hfw-req.1691/
 - PS3Xploit NAND dumper (4.10–4.93; solo lectura/dump): https://ps3.projects.regdev.me/flashdumper/index_nand.html
