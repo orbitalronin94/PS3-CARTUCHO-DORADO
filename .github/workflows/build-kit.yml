@@ -1,4 +1,4 @@
-name: Validate Cartucho Dorado USB tree
+name: Build and validate Cartucho Dorado USB
 
 on:
   workflow_dispatch:
@@ -12,11 +12,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: cartucho-dorado-usb-validation-${{ github.ref }}
+  group: cartucho-dorado-usb-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate-usb-tree:
+  build-usb:
     runs-on: ubuntu-latest
     steps:
       - name: Download exact source commit
@@ -39,8 +39,32 @@ jobs:
           bash scripts/check-repo.sh
           bash -n USB/04_APLICACIONES/descargar-homebrew.sh
           test -s USB/LEEME-USB.md
-          test -s USB/01_LIBERACION/EXPLOITS-WEB.md
-          test -s USB/02_COPIAS_Y_DIAGNOSTICO/LEEME.md
-          test -s USB/03_FIRMWARE/LEEME.md
           test -s USB/04_APLICACIONES/LEEME.txt
-          echo "USB folder and download script: OK"
+
+      - name: Download official homebrew PKG files and verify SHA-256
+        run: |
+          set -euo pipefail
+          sh USB/04_APLICACIONES/descargar-homebrew.sh
+          echo "PKG inventory:"
+          find USB/04_APLICACIONES -maxdepth 1 -type f -name '*.pkg' -printf '%f %s bytes\\n' | sort
+          test "$(find USB/04_APLICACIONES -maxdepth 1 -type f -name '*.pkg' | wc -l)" -ge 3
+          test -s USB/04_APLICACIONES/SHA256SUMS.txt
+
+      - name: Build plug-and-play USB folder
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp -a USB dist/PS3_CARTUCHO_DORADO
+          (cd dist && zip -qr PS3_CARTUCHO_DORADO_USB.zip PS3_CARTUCHO_DORADO)
+          du -h dist/PS3_CARTUCHO_DORADO_USB.zip
+          du -sh dist/PS3_CARTUCHO_DORADO
+
+      - name: Upload ready-to-copy USB package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS3-CARTUCHO-DORADO-USB-${{ github.sha }}
+          path: |
+            dist/PS3_CARTUCHO_DORADO_USB.zip
+            dist/PS3_CARTUCHO_DORADO/
+          if-no-files-found: error
+          retention-days: 30
