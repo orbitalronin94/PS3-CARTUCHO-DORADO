@@ -1,19 +1,26 @@
-# Paquete completo CECHG04
+# Preparar el USB — caso CECHG04
 
-El paquete recomendado para el caso fundador es **un único ZIP completo**, no varios ZIP pequeños que obliguen a adivinar qué ruta corresponde.
+El objetivo operativo es descargar el repositorio, extraerlo y copiar la carpeta `USB/` al pendrive FAT32. No hace falta un ZIP personalizado del proyecto. GitHub ofrece el repositorio como archivo comprimido estándar; al extraerlo se obtiene la estructura de carpetas.
 
-Nombre generado por Actions: `PS3_CARTUCHO_DORADO_CECHG04_COMPLETO.zip`.
+La carpeta USB contiene:
+- Selector de ruta CFW/HEN y enlaces de herramientas web.
+- Guía PS3Xploit/PS3 Toolset/ps3tool.com, con rangos de firmware diferenciados.
+- Instaladores homebrew descargados desde Releases oficiales cuando están disponibles en la compilación.
+- Inventario, hashes y avisos de licencia/procedencia.
+- Guías de respaldo NAND, Recovery y diagnóstico del lector.
 
-Incluye documentación de las tres rutas:
-- Ruta A: CFW directo para firmware instalado 3.55 o inferior, si procede.
-- Ruta B: CFW para firmware superior, con subrutas 3.56–4.91, 4.92 y 4.93.
-- Ruta C: HEN como alternativa documentada.
-- Ficha CECHG04, NAND, recuperación, lector Blu-ray, NoBD, mando y homebrew.
-- Catálogo general para escalar a otros modelos.
+## Caso CECHG04
 
-Incluye tres instaladores homebrew reales (PKGi PS3 1.5.0, webMAN MOD 1.47.50 y Apollo Save Tool 2.5.0), descargados de las Releases oficiales y comprobados mediante SHA-256. No contiene PUP, HFW/CFW, dumps NAND, claves, juegos comerciales, DLC ni licencias RAP/RIF. Esos elementos no deben copiarse a ciegas: dependen de firmware, modelo, estado de la consola y derechos de distribución.
+CECHG04 es una FAT CFW-compatible con NAND. No instales nada hasta conocer el firmware actual. MinVerChk no sustituye al firmware instalado. Haz un dump NAND completo y verifícalo antes de parchear. No elijas NOR.
 
-El ZIP se genera mediante [GitHub Actions](https://github.com/orbitalronin94/PS3-CARTUCHO-DORADO/actions/workflows/build-kit.yml). Cada ejecución publica el ZIP y su SHA-256 como artefactos temporales (retención de 90 días). Solo se considerará listo cuando una ejecución termine correctamente y se compruebe el artefacto.
+## Rutas cubiertas
 
+- Ruta A: firmware actual 3.55 o inferior.
+- Ruta B: 3.56–4.74, transición específica; 4.75–4.92 PS3 Toolset; 4.93 ps3tool.com o Flash Writer 4.93 con sus requisitos.
+- Ruta C: HEN como alternativa o para modelos sin CFW tradicional.
 
-Los instaladores incluidos no significan que debas instalarlos todos. Revisa las notas de cada proyecto y la compatibilidad con CFW/HEN. Las carpetas de rutas contienen guías y estructura; los firmware de Sony y herramientas de flasheo que requieren selección por versión se mantienen como descargas externas verificables.
+## Límites de distribución
+
+No se incluyen PUP de Sony/CFW/HFW, dumps NAND, claves, juegos comerciales, DLC ni licencias RAP/RIF. Las herramientas web necesitan conexión a Internet. Las aplicaciones y catálogos de terceros conservan sus propias licencias; Cartucho Dorado no certifica el contenido que servicios externos ofrezcan.
+
+La compilación de Actions puede seguir generando un artefacto de verificación, pero no es el método principal de distribución ni sustituye la carpeta versionada del repositorio.
