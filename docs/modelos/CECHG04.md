@@ -32,7 +32,7 @@ La identificación CECHG04 debe coincidir con la etiqueta y con el hardware real
 
 ### Ruta A — firmware instalado 3.55 o inferior
 
-<badge color="success">CFW directo</badge>
+**CFW directo**
 
 CECHG04 admite CFW. Si el firmware instalado es 3.55 o inferior, la guía de instalación contempla instalar CFW CEX compatible directamente desde USB, sin usar el exploit web de la Ruta B.
 
@@ -44,7 +44,7 @@ Antes de instalar: verificar que el PUP corresponde a CEX, a la versión escogid
 
 ### Ruta B1 — firmware instalado entre 3.56 y 4.74
 
-<badge color="warning">Requiere comprobar método intermedio</badge>
+**Requiere comprobar método intermedio**
 
 No hay un único procedimiento seguro para todo este rango. La documentación de instalación de CFW indica que, en firmwares anteriores al rango soportado por el exploit web moderno, puede ser necesario actualizar a una versión intermedia compatible. La versión y el orden exactos deben salir de la guía vigente, no de una actualización improvisada.
 
@@ -56,7 +56,7 @@ No hay un único procedimiento seguro para todo este rango. La documentación de
 
 ### Ruta B2 — firmware instalado 4.75 a 4.92
 
-<badge>CFW mediante parcheo de flash</badge>
+**CFW mediante parcheo de flash**
 
 Para consolas CFW-compatibles, ConsoleMods documenta PS3 Toolset para 4.75–4.92 OFW/HFW. La disponibilidad del servicio y el soporte de la versión exacta deben comprobarse el mismo día del procedimiento.
 
@@ -69,7 +69,7 @@ CECHG04 es NAND: seleccionar NAND cuando el método lo solicite. Antes de parche
 
 ### Ruta B3 — firmware instalado 4.93
 
-<badge color="warning">Método 4.93 específico</badge>
+**Método 4.93 específico**
 
 Hay dos referencias documentadas para el entorno 4.93. No son intercambiables con herramientas antiguas:
 
@@ -115,7 +115,7 @@ NoBD y NoBT son variantes específicas, no “mejoras”. No usar NoBD para salt
 6. Ejecutar PyPS3Checker y conservar el informe.
 7. No parchear si el dump es incompleto, no coincide o presenta errores.
 
-- [Guía NAND del proyecto](NAND.md).
+- [Guía NAND del proyecto](../NAND.md).
 - [PyPS3tools](https://github.com/littlebalup/PyPS3tools).
 - [Guía de instalación CFW y advertencias NAND](https://consolemods.org/wiki/PS3:Installing_CFW).
 
