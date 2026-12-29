@@ -38,7 +38,7 @@ for file in "${required[@]}"; do
 done
 
 bash -n scripts/build-kit.sh
-grep -q 'HFW 4.93.1' RUTA_C_HEN_MODELOS_NO_COMPATIBLES/LIBERACION/README.md
+grep -q '4.93.1 CEX' RUTA_C_HEN_MODELOS_NO_COMPATIBLES/LIBERACION/README.md
 grep -q 'Flash Writer' RUTA_B_FIRMWARE_SUPERIOR_A_355/LIBERACION/README.md
 grep -q '3.55 o inferior' RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md
 grep -q 'NoBD' CASOS/LECTOR-BD-AVERIADO.md
