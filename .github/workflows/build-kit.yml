@@ -1,4 +1,4 @@
-name: Build Cartucho Dorado
+name: Build Cartucho Dorado — CECHG04
 
 on:
   workflow_dispatch:
@@ -9,21 +9,23 @@ on:
       - "v*"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: cartucho-dorado-${{ github.ref }}
+  group: cartucho-dorado-cechg04-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  package:
+  package-cechg04:
     runs-on: ubuntu-latest
     steps:
-      - name: Download latest source archive
+      - name: Download exact source commit
+        env:
+          SOURCE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 \
-            https://codeload.github.com/orbitalronin94/PS3-CARTUCHO-DORADO/zip/refs/heads/main \
+            "https://codeload.github.com/orbitalronin94/PS3-CARTUCHO-DORADO/zip/${SOURCE_SHA}" \
             --output source.zip
           mkdir source
           unzip -q source.zip -d source
@@ -32,39 +34,20 @@ jobs:
           cp -a "$SOURCE_DIR/." .
 
       - name: Install packaging tools
-        run: sudo apt-get update && sudo apt-get install -y zip curl
+        run: sudo apt-get update && sudo apt-get install -y zip
 
-      - name: Validate repository structure and scripts
+      - name: Validate repository
         run: bash scripts/check-repo.sh
 
-      - name: Build full kit and standalone routes
-        run: bash scripts/build-kit.sh
+      - name: Build single complete CECHG04 package
+        run: bash scripts/build-cechg04.sh
 
-      - name: Upload packages as workflow artifacts
+      - name: Upload ZIP and SHA-256
         uses: actions/upload-artifact@v4
         with:
-          name: CARTUCHO-DORADO-PS3
+          name: PS3-CARTUCHO-DORADO-CECHG04-COMPLETO
           path: |
-            PS3_CARTUCHO_DORADO_FULL.zip
-            PS3_CARTUCHO_DORADO_RUTA_A.zip
-            PS3_CARTUCHO_DORADO_RUTA_B.zip
-            PS3_CARTUCHO_DORADO_RUTA_C_HEN.zip
-            PS3_CARTUCHO_DORADO_PACKAGES.sha256
+            dist/PS3_CARTUCHO_DORADO_CECHG04_COMPLETO.zip
+            dist/PS3_CARTUCHO_DORADO_CECHG04_COMPLETO.zip.sha256
           if-no-files-found: error
           retention-days: 90
-
-      - name: Publish GitHub Release when building a version tag
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            PS3_CARTUCHO_DORADO_FULL.zip \
-            PS3_CARTUCHO_DORADO_RUTA_A.zip \
-            PS3_CARTUCHO_DORADO_RUTA_B.zip \
-            PS3_CARTUCHO_DORADO_RUTA_C_HEN.zip \
-            PS3_CARTUCHO_DORADO_PACKAGES.sha256 \
-            --repo orbitalronin94/PS3-CARTUCHO-DORADO \
-            --target main \
-            --title "Cartucho Dorado ${GITHUB_REF_NAME}" \
-            --notes "Paquete generado automáticamente. Incluye el kit completo y tres ZIP autónomos: Ruta A, Ruta B y Ruta C HEN. Los PKG se obtienen de Releases oficiales fijadas a versiones concretas. No incluye CFW/HFW PUP ni juegos comerciales; consulta cada manifiesto antes de instalar."
