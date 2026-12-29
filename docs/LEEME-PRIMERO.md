@@ -4,6 +4,10 @@
 
 Esta PS3 CECHG04 se compró a finales de 2009 o en 2010; la fecha exacta no está clara. El lector dejó de funcionar tras aproximadamente un año de servicio y desde entonces la consola no se ha podido disfrutar como se esperaba. El Cartucho Dorado nace para intentar recuperarla ahora: darle una segunda vida con CFW, homebrew y cacharreo, sin arriesgar la consola por ir deprisa.
 
+## Preparar el USB
+
+Descarga el repositorio, extrae el archivo de GitHub y copia la carpeta `USB/` al pendrive FAT32. La guía está en [USB/LEEME-USB.md](../USB/LEEME-USB.md). Las herramientas web PS3Xploit/PS3 Toolset necesitan Internet; no son PKG. Los instaladores homebrew oficiales se descargan y verifican con el script de `USB/04_APLICACIONES/`.
+
 ## Lo único que tienes que hacer ahora
 
 1. Enciende la PS3 y espera a que aparezca el XMB.
