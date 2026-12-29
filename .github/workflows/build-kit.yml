@@ -1,0 +1,44 @@
+name: Build Cartucho Dorado
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y zip curl
+
+      - name: Build kit and download pinned official PKG assets
+        run: bash scripts/build-kit.sh
+
+      - name: Upload ZIP as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CARTUCHO-DORADO-PS3
+          path: |
+            PS3_CARTUCHO_DORADO_FULL.zip
+            PS3_CARTUCHO_DORADO_FULL.zip.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release when building a version tag
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            PS3_CARTUCHO_DORADO_FULL.zip \
+            PS3_CARTUCHO_DORADO_FULL.zip.sha256 \
+            --title "Cartucho Dorado ${GITHUB_REF_NAME}" \
+            --notes "Paquete generado automáticamente. Incluye documentación y PKG obtenidos de Releases oficiales fijadas a versiones concretas. Lee README y docs antes de instalar. No incluye firmware CFW/PUP ni catálogos de juegos comerciales."
