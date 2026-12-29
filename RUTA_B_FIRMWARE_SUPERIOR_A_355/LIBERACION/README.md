@@ -1,30 +1,15 @@
-# Ruta B — archivos de liberación
+# Ruta B — archivos de liberación por subrango
 
-## Perfil de esta ruta
-Firmware actual superior a 3.55 en consola retail CFW-compatible. Primero se habilita el parcheo de flash con la herramienta compatible con el firmware; después se instala CFW.
+No hay un PUP ni un exploit universal para todo firmware superior a 3.55. Selecciona la carpeta exacta:
 
-## Archivos previstos para el perfil retail CECHG04 (NAND)
-1. **HFW 4.93.1** como firmware intermedio cuando el firmware actual esté por debajo del rango admitido por el Flash Writer 4.93.
-   - Fuente: https://consolemods.org/wiki/PS3:Firmwares
-   - MD5 publicado: `D5B1F953972D0FBBBA5981181D5DD086`
-2. **Flash Writer 4.93** para el parcheo, siguiendo su guía oficial y el procedimiento NAND.
-   - Herramienta: https://xxevilnatxx.github.io/
-   - Guía: https://consolemods.org/wiki/PS3:Installing_CFW
-3. **Evilnat 4.93 Cobra 8.5 CEX**, variante CEX retail, como CFW final.
-   - Fuente de referencia: https://consolemods.org/wiki/PS3:Firmwares
-   - Guía complementaria: https://store.brewology.com/ps3/guides/cfw/
+- [3.56–4.91](3.56-4.91/README.md): método de parcheo según versión exacta; no se incluye un PUP intermedio universal.
+- [4.92](4.92/README.md): PS3 Toolset/bgtoolset si el servicio cubre la versión. No usar Flash Writer 4.93.
+- [4.93](4.93/README.md): HFW 4.93.1 + Flash Writer 4.93 + CFW Evilnat 4.93 CEX.
 
-## Archivo para el USB
-El firmware que se vaya a instalar se coloca en:
-`PS3/UPDATE/PS3UPDAT.PUP`
-
-No pongas HFW y CFW con el mismo nombre en el mismo directorio al mismo tiempo. Mantén cada fase separada y etiqueta los archivos fuera del USB para no confundirlos.
-
-## Reglas específicas NAND
-CECHG04 usa NAND. Selecciona NAND en la herramienta, nunca NOR. En 4.93, la guía advierte que después del parcheo NAND la consola puede entrar en Safe Mode hasta reinstalar el firmware. Prepara el acceso a Safe Mode y un mando USB funcional antes de empezar.
-
-## Selección NoBD/NoBT
-NoBD solo si se confirma fallo/ausencia de la placa lógica Blu-ray; NoBT solo si el Bluetooth está averiado. No selecciones variantes por una lente gastada o por el simple hecho de que el lector no lea discos. La variante CEX retail es la referencia para una consola CEX; D-PEX es para consolas DEX; PEX es una variante distinta y no debe elegirse sin una razón documentada.
+## CFW final
+Para una consola retail CEX, la variante de referencia es Evilnat CEX compatible con el modelo. No elijas PEX, D-PEX, DEX, NoBD o NoBT sin justificación técnica.
 
 ## Integridad
-HFW 4.93.1: MD5 publicado `D5B1F953972D0FBBBA5981181D5DD086`. La fuente consultada no proporciona un SHA-256 oficial para el PUP Evilnat 4.93; el kit no inventa hashes. Verifica el archivo con la información que publique la fuente original antes de copiarlo al USB.
+HFW 4.93.1: MD5 publicado `D5B1F953972D0FBBBA5981181D5DD086`. El PUP de CFW debe verificarse con los datos publicados por su fuente original. El kit no incluye PUP binarios todavía.
+
+**Regla de parada:** si la herramienta, el modelo, el tipo de flash o la versión no coinciden exactamente, no continúes.
