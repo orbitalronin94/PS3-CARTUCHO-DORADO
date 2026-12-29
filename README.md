@@ -1,10 +1,10 @@
 # 🟡 CARTUCHO DORADO — PS3 FAT CECHG04
 
-**Una segunda vida para una PS3 comprada en 2010, que apenas pudo disfrutarse durante su primer año por una avería en el lector.**
+**Una segunda vida para una PS3 comprada a finales de 2009 o en 2010, que apenas pudo disfrutarse durante su primer año por una avería en el lector.**
 
 ## Por qué existe este proyecto
 
-Este repositorio nace de una historia muy concreta: una PS3 FAT CECHG04 que compré en 2010. Apenas estuvo un año en servicio antes de que el lector se estropeara, y desde entonces se quedó sin poder disfrutarse como consola. Ahora, tantos años después, la idea es intentar darle una segunda vida: liberarla de forma responsable, instalar homebrew, probar herramientas, aprender cómo funciona por dentro y convertirla en una pequeña máquina de cacharreo. Si conseguimos recuperarla, por fin tendrá una utilidad después de tantos años parada.
+Este repositorio nace de una historia muy concreta: una PS3 FAT CECHG04 que compré a finales de 2009 o en 2010 (no recuerdo con total precisión). Apenas estuvo un año en servicio antes de que el lector se estropeara, y desde entonces se quedó sin poder disfrutarse como consola. Ahora, tantos años después, la idea es intentar darle una segunda vida: liberarla de forma responsable, instalar homebrew, probar herramientas, aprender cómo funciona por dentro y convertirla en una pequeña máquina de cacharreo. Si conseguimos recuperarla, por fin tendrá una utilidad después de tantos años parada.
 
 El nombre **Cartucho Dorado** representa precisamente eso: un kit preparado con cuidado, que permita recuperar el valor de la consola sin jugar a la ruleta rusa con su firmware.
 
