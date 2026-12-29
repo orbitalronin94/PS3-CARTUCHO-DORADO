@@ -32,6 +32,7 @@ jobs:
             PS3_CARTUCHO_DORADO_FULL.zip
             PS3_CARTUCHO_DORADO_RUTA_A.zip
             PS3_CARTUCHO_DORADO_RUTA_B.zip
+            PS3_CARTUCHO_DORADO_RUTA_C_HEN.zip
             PS3_CARTUCHO_DORADO_PACKAGES.sha256
           if-no-files-found: error
           retention-days: 90
@@ -47,4 +48,4 @@ jobs:
             PS3_CARTUCHO_DORADO_RUTA_B.zip \
             PS3_CARTUCHO_DORADO_PACKAGES.sha256 \
             --title "Cartucho Dorado ${GITHUB_REF_NAME}" \
-            --notes "Paquete generado automáticamente. Incluye el kit completo y dos ZIP autónomos por firmware. Los PKG se obtienen de Releases oficiales fijadas a versiones concretas. No incluye CFW/HFW PUP ni juegos comerciales; consulta cada manifiesto antes de instalar."
+            --notes "Paquete generado automáticamente. Incluye el kit completo y tres ZIP autónomos: Ruta A, Ruta B y Ruta C HEN. Los PKG se obtienen de Releases oficiales fijadas a versiones concretas. No incluye CFW/HFW PUP ni juegos comerciales; consulta cada manifiesto antes de instalar."
