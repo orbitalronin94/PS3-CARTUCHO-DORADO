@@ -40,3 +40,9 @@ No se añadirán instrucciones de flasheo específicas mientras no exista eviden
 ## 4. Prioridad de seguridad
 
 No actualices para “ponerte al día”. No escribas flash sin dump completo validado. No uses archivos de otra consola. Si el modelo, firmware o tipo de flash no encaja exactamente, detente y abre una incidencia con los datos.
+
+
+## 5. Ruta C — HEN
+- `RUTA_C_HEN_MODELOS_NO_COMPATIBLES/`: modelos que no admiten CFW tradicional por software (p. ej., CECH-30xx y Super Slim).
+- En firmware 4.93, el perfil documentado es HFW 4.93.1 + PS3HEN 3.6.0 estable.
+- CECH-25xx no se clasifica automáticamente como HEN: se comprueba su mínimo de fábrica.
