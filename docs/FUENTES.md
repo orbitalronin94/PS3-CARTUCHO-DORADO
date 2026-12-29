@@ -6,7 +6,7 @@ Comprueba siempre la versión y las instrucciones vigentes antes de descargar o 
 
 - ConsoleMods — Getting Started: https://consolemods.org/wiki/PS3:Getting_Started
 - ConsoleMods — Installing CFW: https://consolemods.org/wiki/PS3:Installing_CFW
-- PS3Xploit Toolset: https://www.ps3xploit.me/help/bgtoolset.html
+- PS3 Toolset clásico: https://www.ps3toolset.com/ (4.75–4.92 según ConsoleMods).\n- Herramienta web alternativa: https://ps3tool.com/ (4.80–4.93 según ConsoleMods; backend diferente).\n- PS3Xploit NAND dumper: https://ps3.projects.regdev.me/flashdumper/index_nand.html (lectura/dump, 4.10–4.93).\n- PS3Xploit Team: https://ps3xploit.me/
 
 ## PKGi
 
