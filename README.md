@@ -12,14 +12,15 @@ No es una tienda de juegos piratas ni un instalador mágico. Es un proyecto comu
 
 ## Repositorio multirruta: firmware + casuística
 
-El proyecto no se limita a una sola avería ni a una sola familia de PS3. Se organiza por firmware y por estado de hardware/software. Cada carpeta de firmware incluye una copia autónoma de las guías comunes y de las casuísticas, de modo que no tengas que salir de esa carpeta para encontrar el resto del kit. Consulta la [matriz de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md) y las [guías por avería/modelo](CASOS/README.md). Las rutas de firmware no sustituyen la comprobación del modelo, NAND/NOR, lector/controladora BD, Wi-Fi/Bluetooth y estado CFW/HEN.
+El proyecto no se limita a una sola avería ni a una sola familia de PS3. Se organiza por firmware y por estado de hardware/software. Cada ZIP de ruta incluye sus guías específicas, la documentación común y las casuísticas, de modo que pueda consultarse de forma independiente. Consulta la [matriz de casuísticas](docs/MATRIZ-DE-CASUISTICAS.md) y las [guías por avería/modelo](CASOS/README.md). Las rutas de firmware no sustituyen la comprobación del modelo, NAND/NOR, lector/controladora BD, Wi-Fi/Bluetooth y estado CFW/HEN.
 
-## Dos rutas de firmware: elige solo después de comprobarlo
+## Tres rutas de liberación: elige solo después de comprobar modelo y firmware
 
 La primera decisión es el firmware que muestra la consola en **Ajustes → Ajustes del sistema → Información del sistema**:
 
 - **Ruta A — firmware 3.55 o inferior:** [abrir guía](RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md). En modelos FAT compatibles, la instalación de CFW puede hacerse directamente como actualización, siempre con un CFW correcto y verificado.
-- **Ruta B — firmware superior a 3.55:** [abrir guía](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md). Hace falta habilitar la instalación de CFW mediante un método de parcheo compatible con la versión concreta. Normalmente se usa una herramienta web y conexión a Internet; algunos firmwares requieren pasos previos. No actualices por intuición.
+- **Ruta B — firmware superior a 3.55 en modelo CFW-compatible:** [abrir guía](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md). Hace falta habilitar la instalación de CFW mediante un método de parcheo compatible con la versión concreta. Separa 3.56–4.91, 4.92 y 4.93; no mezcles sus herramientas.
+- **Ruta C — modelo no compatible con CFW tradicional:** [abrir guía HEN](RUTA_C_HEN_MODELOS_NO_COMPATIBLES/README.md). Para modelos como Slim 30xx y Super Slim. CECH-25xx requiere comprobar su mínimo de fábrica antes de decidir.
 
 La CECHG04 pertenece a la familia NAND. Nunca selecciones NOR. Antes de parchear, hay que crear y verificar un dump de la NAND.
 
@@ -28,13 +29,13 @@ La CECHG04 pertenece a la familia NAND. Nunca selecciones NOR. Antes de parchear
 1. No actualices ni formatees la consola.
 2. Lee [LEEME-PRIMERO](docs/LEEME-PRIMERO.md).
 3. Anota el firmware exacto en [REGISTRO](docs/REGISTRO.md).
-4. Escoge la ruta A o B según ese número.
+4. Escoge la ruta A, B o C después de cruzar modelo y firmware en la matriz de compatibilidad.
 5. Lee [NAND](docs/NAND.md) antes de cualquier parcheo.
 6. Detente si una instrucción no coincide con CECHG04/NAND.
 
 ## Qué prepara el kit
 
-- Guías diferenciadas para ambos rangos de firmware.
+- Guías diferenciadas para CFW directo, CFW con parcheo y HEN.
 - Preparación y verificación de NAND.
 - Homebrew seleccionado y enlaces a sus fuentes originales.
 - PKGi para gestionar catálogos legales de homebrew y contenido autorizado.
@@ -62,7 +63,8 @@ El ZIP completo se genera mediante GitHub Actions. Consulta [cómo construirlo](
 - [REGISTRO](docs/REGISTRO.md)
 - [RUTA-CFW](docs/RUTA-CFW.md)
 - [Ruta A: 3.55 o inferior](RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md)
-- [Ruta B: superior a 3.55](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md)
+- [Ruta B: superior a 3.55 en modelos CFW-compatible](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md)
+- [Ruta C: HEN para modelos sin CFW tradicional](RUTA_C_HEN_MODELOS_NO_COMPATIBLES/README.md)
 - [NAND](docs/NAND.md)
 - [Homebrew](docs/HOMEBREW.md)
 - [PKGi y catálogos legales](docs/PKGI.md)
