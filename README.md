@@ -1,67 +1,78 @@
 # 🟡 CARTUCHO DORADO — PS3 FAT CECHG04
 
-**Kit de preparación, liberación CFW y homebrew para PlayStation 3 CECHG04 (NAND).**
+**Un segundo comienzo para una PlayStation 3 que todavía tiene mucho que dar.**
 
-> **Estado:** repositorio documental + empaquetador reproducible. El ZIP completo se construye con GitHub Actions y descarga tres PKG desde Releases oficiales fijadas a versiones concretas. No incluye CFW/PUP, exploits, dumps NAND ni bases de datos con enlaces a juegos comerciales.
+## Por qué existe este proyecto
 
-## Empieza aquí — en este orden
+Este repositorio nace de una historia muy concreta: una PS3 FAT CECHG04 que lleva poco más de un año conmigo y que, por culpa de su lector averiado, apenas he podido disfrutar como consola. En vez de dejarla aparcada, la idea es darle una segunda vida: liberarla de forma responsable, instalar homebrew, probar herramientas, aprender cómo funciona por dentro y convertirla en una pequeña máquina de cacharreo.
 
-1. **No actualices la PS3.** No formatees el disco ni restaures ajustes.
-2. En la consola abre: **Ajustes → Ajustes del sistema → Información del sistema**.
-3. Anota exactamente el número de **Software del sistema** en [REGISTRO.md](docs/REGISTRO.md).
-4. Comprueba que la etiqueta indica **CECHG04**.
-5. Lee [README A PRUEBA DE IDIOTAS](docs/LEEME-PRIMERO.md).
-6. No empieces el parcheo de flash hasta tener un dump NAND completo y verificado.
+El nombre **Cartucho Dorado** representa precisamente eso: un kit preparado con cuidado, que permita recuperar el valor de la consola sin jugar a la ruleta rusa con su firmware.
 
-## Qué incluye el ZIP generado
+No es una tienda de juegos piratas ni un instalador mágico. Es un proyecto comunitario y documentado para sacar partido a la PS3 con software libre, homebrew, demos y contenido distribuido legalmente.
 
-- PKGi PS3 v1.5.0.
-- webMAN MOD 1.47.50 Installer.
-- Apollo Save Tool v2.5.0.
-- Documentación de CFW/NAND, instalación y recuperación.
-- Manifiesto de binarios y hashes SHA-256.
+## Dos rutas de firmware: elige solo después de comprobarlo
 
-Las versiones y enlaces están fijados en [Inventario de binarios](docs/INVENTARIO-BINARIOS.md). Los hashes se generan durante la compilación.
+La primera decisión es el firmware que muestra la consola en **Ajustes → Ajustes del sistema → Información del sistema**:
 
-## Qué no incluye
+- **Ruta A — firmware 3.55 o inferior:** [abrir guía](RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md). En modelos FAT compatibles, la instalación de CFW puede hacerse directamente como actualización, siempre con un CFW correcto y verificado.
+- **Ruta B — firmware superior a 3.55:** [abrir guía](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md). Hace falta habilitar la instalación de CFW mediante un método de parcheo compatible con la versión concreta. Normalmente se usa una herramienta web y conexión a Internet; algunos firmwares requieren pasos previos. No actualices por intuición.
 
-- CFW/PUP: el firmware actual de tu consola es desconocido; no se puede escoger con seguridad.
-- Dumps NAND/NOR, exploits ni datos únicos de la consola.
-- Juegos comerciales, DLC o licencias de terceros.
-- Catálogo PKGi preconfigurado con URLs no verificadas.
+La CECHG04 pertenece a la familia NAND. Nunca selecciones NOR. Antes de parchear, hay que crear y verificar un dump de la NAND.
 
-PKGi es un gestor/descargador: **no convierte cualquier catálogo de Internet en legal**. Configura únicamente fuentes con permiso de distribución.
+## Empieza aquí
 
-## Descargar el paquete
+1. No actualices ni formatees la consola.
+2. Lee [LEEME-PRIMERO](docs/LEEME-PRIMERO.md).
+3. Anota el firmware exacto en [REGISTRO](docs/REGISTRO.md).
+4. Escoge la ruta A o B según ese número.
+5. Lee [NAND](docs/NAND.md) antes de cualquier parcheo.
+6. Detente si una instrucción no coincide con CECHG04/NAND.
 
-1. Abre la pestaña **Actions**.
-2. Ejecuta **Build Cartucho Dorado** con **Run workflow**.
-3. Descarga el artefacto `CARTUCHO-DORADO-PS3`.
-4. Comprueba el SHA-256 antes de copiarlo al USB.
+## Qué prepara el kit
 
-Al crear un tag `vX.Y.Z`, GitHub Actions también publica una Release con el ZIP y su checksum. Consulta [cómo construirlo](docs/README-ACTUALIZACIONES.md).
+- Guías diferenciadas para ambos rangos de firmware.
+- Preparación y verificación de NAND.
+- Homebrew seleccionado y enlaces a sus fuentes originales.
+- PKGi para gestionar catálogos legales de homebrew y contenido autorizado.
+- Preparación del USB de 8 GB.
+- Automatización para generar un ZIP reproducible y hashes SHA-256.
 
-## Documentos
+El empaquetador puede incluir PKG de Releases oficiales fijadas a versiones concretas. No incluye firmware CFW/PUP mientras no conozcamos la versión exacta de la consola.
 
-- [LEEME-PRIMERO.md](docs/LEEME-PRIMERO.md)
-- [REGISTRO.md](docs/REGISTRO.md)
-- [RUTA-CFW.md](docs/RUTA-CFW.md)
-- [NAND.md](docs/NAND.md)
-- [HOMEBREW.md](docs/HOMEBREW.md)
-- [PKGI.md](docs/PKGI.md)
-- [INVENTARIO-BINARIOS.md](docs/INVENTARIO-BINARIOS.md)
-- [FUENTES.md](docs/FUENTES.md)
-- [CONTENIDO-Y-LIMITACIONES.md](docs/CONTENIDO-Y-LIMITACIONES.md)
-- [USB-SETUP.md](docs/USB-SETUP.md) — preparar el USB e instalar los PKG.\n- [README-ACTUALIZACIONES.md](docs/README-ACTUALIZACIONES.md)
+## Qué no es
 
-## Requisitos
+- No contiene juegos comerciales, DLC ni licencias de terceros.
+- No ofrece catálogos de descargas no autorizadas.
+- No contiene dumps NAND de otras consolas, claves ni credenciales.
+- No garantiza que cualquier PKG funcione en cualquier CFW.
 
-- PS3 FAT CECHG04.
-- USB de 8 GB; para herramientas de PS3 se suele usar FAT32/MBR.
-- Un ordenador para descargar y comprobar el ZIP.
-- Conexión a Internet durante las fases que requieran Toolset o descargas. No hace falta iniciar sesión en PSN.
-- Alimentación estable; nunca interrumpas una operación de escritura de flash.
+Ser dueño de un disco no convierte automáticamente en autorizada una descarga desde un tercero. Para conservar tus juegos físicos, el proyecto debe centrarse en métodos de respaldo propios y herramientas legítimas.
 
-## Principio de seguridad
+## Construcción y descarga
 
-**Si el modelo, firmware, tipo de flash, archivo o instrucción no coincide exactamente, DETENTE.** No pruebes otro PUP, no uses un dump ajeno y no escribas NAND/NOR por intuición.
+El ZIP completo se genera mediante GitHub Actions. Consulta [cómo construirlo](docs/README-ACTUALIZACIONES.md) y descarga el artefacto de la ejecución satisfactoria más reciente. Verifica siempre su SHA-256.
+
+## Documentación
+
+- [LEEME-PRIMERO](docs/LEEME-PRIMERO.md)
+- [REGISTRO](docs/REGISTRO.md)
+- [RUTA-CFW](docs/RUTA-CFW.md)
+- [Ruta A: 3.55 o inferior](RUTA_A_FIRMWARE_355_O_ANTERIOR/README.md)
+- [Ruta B: superior a 3.55](RUTA_B_FIRMWARE_SUPERIOR_A_355/README.md)
+- [NAND](docs/NAND.md)
+- [Homebrew](docs/HOMEBREW.md)
+- [PKGi y catálogos legales](docs/PKGI.md)
+- [Inventario de binarios](docs/INVENTARIO-BINARIOS.md)
+- [Preparar USB e instalar](docs/USB-SETUP.md)
+- [Fuentes](docs/FUENTES.md)
+- [Limitaciones](docs/CONTENIDO-Y-LIMITACIONES.md)
+
+## Equipo objetivo
+
+- Modelo: PS3 FAT CECHG04.
+- Flash: NAND.
+- USB: 8 GB, FAT32/MBR.
+- Firmware actual: todavía desconocido.
+- Modo de uso deseado: principalmente offline; conectar a Internet solo cuando una herramienta o descarga concreta lo requiera. No hace falta iniciar sesión en PSN.
+
+**Principio del Cartucho Dorado:** primero entender, después respaldar, luego modificar. Nunca al revés.
