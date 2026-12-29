@@ -1,5 +1,9 @@
 # LEEME PRIMERO — guía a prueba de principiantes
 
+## La historia de esta consola
+
+Esta PS3 CECHG04 se compró a finales de 2009 o en 2010; la fecha exacta no está clara. El lector dejó de funcionar tras aproximadamente un año de servicio y desde entonces la consola no se ha podido disfrutar como se esperaba. El Cartucho Dorado nace para intentar recuperarla ahora: darle una segunda vida con CFW, homebrew y cacharreo, sin arriesgar la consola por ir deprisa.
+
 ## Lo único que tienes que hacer ahora
 
 1. Enciende la PS3 y espera a que aparezca el XMB.
