@@ -1,6 +1,6 @@
 # RUTA A — Firmware 3.55 o inferior
 
-Esta ruta es para una CECHG04 cuyo **Software del sistema actual** sea 3.55 o inferior.
+Esta ruta es para cualquier PS3 **compatible con CFW tradicional** cuyo **Software del sistema actual** sea 3.55 o inferior. Comprueba el modelo completo y el tipo de flash antes de continuar; no todos los modelos admiten CFW.
 
 ## Qué significa
 
