@@ -23,3 +23,13 @@ Los instaladores PKG empaquetados en la Release se descargan desde las Releases 
 5. Comprueba cada aplicación antes de añadir más.
 
 No instales varios gestores equivalentes “por si acaso”.
+
+## Aplicaciones que acceden a contenido externo o aportado por usuarios
+
+Las aplicaciones incluidas son herramientas; no certifican la legalidad, procedencia ni integridad de todo lo que el usuario decida abrir con ellas.
+
+- **PKGi PS3:** puede usar bases de datos configuradas por el usuario. Una base externa puede enlazar a contenido subido por terceros. El catálogo mínimo del Cartucho Dorado solo referencia los tres PKG homebrew incluidos; no añadimos catálogos de juegos.
+- **webMAN MOD:** ofrece funciones de gestión y montaje de contenido local o accesible por red. El hecho de que pueda montar un archivo no acredita que su copia o uso esté autorizado.
+- **Apollo Save Tool:** trabaja con datos de guardado y otras funciones de gestión compatibles. No descargues ni importes archivos de terceros sin revisar su origen, integridad y condiciones de uso.
+
+No podemos revisar cada archivo alojado en servidores externos ni garantizar que los repositorios o enlaces de terceros permanezcan disponibles o seguros. Utiliza copias propias y contenido que tengas derecho a usar; evita ejecutables, bases de datos o paquetes reempaquetados de fuentes desconocidas.
