@@ -4,10 +4,9 @@ Esta ruta se aplica solo después de comprobar que el modelo es compatible con C
 
 ## Subrutas por firmware actual
 
-- **3.56–4.74:** no actualices por intuición. Comprueba el método y la versión de herramienta que ConsoleMods documenta para ese firmware exacto. Si el método requiere pasar a firmware intermedio, sigue únicamente el orden vigente para esa versión.
-- **4.75–4.91:** PS3 Toolset/PS3Xploit según el firmware exacto y disponibilidad del servicio. No mezcles parches de otra versión.
-- **4.92:** la referencia actual es bgtoolset/PS3 Toolset cuando esté operativo y cubra el firmware. No uses Flash Writer 4.93: su paquete es específico de HFW 4.93.1.
-- **4.93:** la ruta documentada por Evilnat usa HFW 4.93.1 y Flash Writer 4.93. Antes de empezar, lee la guía de Flash Writer y confirma el modelo, mínimo de fábrica y tipo de flash.
+- **3.56–4.74:** no actualices por intuición. Comprueba el método de transición y la versión intermedia que ConsoleMods documenta para ese firmware exacto.
+- **4.75–4.92:** ConsoleMods documenta PS3 Toolset para este rango; confirma que el servicio está operativo y que admite tu versión exacta. No mezcles parches de otra versión.
+- **4.93:** ConsoleMods documenta ps3tool.com (basado en ingeniería inversa de PS3 Toolset) para 4.80–4.93 OFW/HFW. Como alternativa separada, PS3Xploit Flash Writer 4.93 requiere HFW 4.93.1. No confundas ambos métodos ni instales HFW por rutina.
 - **Superior a 4.93 o firmware sin herramienta confirmada:** detenerse.
 
 ## Para todas las subrutas
