@@ -2,7 +2,7 @@
 
 **No uses el Flash Writer 4.93 en 4.92.**
 
-La ruta de CFW para 4.92 depende de PS3 Toolset/bgtoolset y de que el servicio admita la versión. Verifica la disponibilidad actual antes de modificar nada.
+ConsoleMods documenta PS3 Toolset para 4.75–4.92 OFW/HFW. Verifica que el servicio esté operativo y que admita 4.92 antes de modificar nada. No confundas esta ruta con Flash Writer 4.93 ni instales HFW 4.93.1 por rutina.
 
 1. Confirma modelo y compatibilidad CFW.
 2. Confirma el firmware actual 4.92.
