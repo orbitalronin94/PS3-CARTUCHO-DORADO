@@ -52,7 +52,7 @@ Al crear un tag `vX.Y.Z`, GitHub Actions también publica una Release con el ZIP
 - [INVENTARIO-BINARIOS.md](docs/INVENTARIO-BINARIOS.md)
 - [FUENTES.md](docs/FUENTES.md)
 - [CONTENIDO-Y-LIMITACIONES.md](docs/CONTENIDO-Y-LIMITACIONES.md)
-- [README-ACTUALIZACIONES.md](docs/README-ACTUALIZACIONES.md)
+- [USB-SETUP.md](docs/USB-SETUP.md) — preparar el USB e instalar los PKG.\n- [README-ACTUALIZACIONES.md](docs/README-ACTUALIZACIONES.md)
 
 ## Requisitos
 
