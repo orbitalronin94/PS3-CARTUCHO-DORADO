@@ -60,19 +60,20 @@ Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), de
 - `02_COPIAS_Y_DIAGNOSTICO/`: respaldo, validación y recuperación.
 - `03_FIRMWARE/`: instrucciones para obtener el PUP adecuado. No instales un PUP por estar dentro de una carpeta: debe coincidir con modelo, región, tipo CEX y método.
 - `04_APLICACIONES/`: PKG homebrew y script para descargarlos/verificar hashes. Instala solo lo que necesites y sea compatible con tu CFW/HEN.
-- `05_HERRAMIENTAS_ADICIONALES/`: utilidades auxiliares; revisa su README y compatibilidad.
+- `05_HERRAMIENTAS_ADICIONALES/`: utilidades auxiliares, IRISMAN y ManaGunZ Mod; revisa su guía de compatibilidad antes de instalar.
 
 ## 6. Aplicaciones: orden recomendado tras liberar
 
 No son necesarias para liberar la consola. Una vez que el CFW arranque correctamente:
 
 1. **webMAN MOD**: gestión de juegos, temperaturas y funciones Cobra; opcional.
-2. **IRISMAN**: gestor alternativo; instalar solo una versión compatible con tu firmware.
-3. **Apollo Save Tool**: gestión y respaldo de partidas; opcional.
-4. **PKGi**: cliente de contenido. Úsalo únicamente con contenido que tengas derecho a descargar; los catálogos y servidores externos no están controlados por este proyecto.
-5. **Movian / RetroArch**: opcionales, según uso y compatibilidad.
+2. **ManaGunZ Mod build 639**: gestor avanzado diseñado para bibliotecas grandes de PS1, PS2, PS3, PSP y ROMs; integra núcleos RetroArch. Es un fork comunitario que reemplaza al ManaGunZ original. **Solo incluir como opción para CFW**: probado por su autor en Evilnat 4.93 CFW; HEN no está probado. No lo instales junto al ManaGunZ original ni lo elijas hasta confirmar firmware y entorno.
+3. **IRISMAN 4.91**: gestor alternativo; comprobar compatibilidad antes de instalar.
+4. **Apollo Save Tool**: gestión y respaldo de partidas; opcional.
+5. **PKGi**: cliente de contenido. Úsalo únicamente con contenido que tengas derecho a descargar; los catálogos y servidores externos no están controlados por este proyecto.
+6. **Movian / RetroArch**: opcionales, según uso y compatibilidad.
 
-No instales todos por obligación. Para una primera puesta en marcha, prioriza un gestor y Apollo; añade el resto después de probar estabilidad.
+No instales todos por obligación. Elige un gestor principal (webMAN MOD o ManaGunZ Mod; no hace falta duplicar gestores) y Apollo como utilidad separada. En esta CECHG04 primero confirmaremos el firmware y el CFW antes de activar ManaGunZ Mod.
 
 ## 7. Seguridad: condiciones para detenerse
 
