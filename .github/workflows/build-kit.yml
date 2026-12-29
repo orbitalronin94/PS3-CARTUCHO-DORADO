@@ -68,16 +68,16 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           cp -a USB dist/PS3_CARTUCHO_DORADO
-          (cd dist && zip -qr PS3_CARTUCHO_DORADO_USB.zip PS3_CARTUCHO_DORADO)
-          du -h dist/PS3_CARTUCHO_DORADO_USB.zip
+          echo "Inventario físico de instaladores incluidos:"
+          find dist/PS3_CARTUCHO_DORADO -type f \( -iname '*.pkg' -o -iname '*.zip' -o -iname '*.self' -o -iname '*.bin' \) -printf '%P %s bytes\\n' | sort
+          echo "Tamaño total del USB:"
           du -sh dist/PS3_CARTUCHO_DORADO
+          test "$(du -sb dist/PS3_CARTUCHO_DORADO | cut -f1)" -lt 8000000000
 
       - name: Upload ready-to-copy USB package
         uses: actions/upload-artifact@v4
         with:
           name: PS3-CARTUCHO-DORADO-USB-${{ github.sha }}
-          path: |
-            dist/PS3_CARTUCHO_DORADO_USB.zip
-            dist/PS3_CARTUCHO_DORADO/
+          path: dist/PS3_CARTUCHO_DORADO/
           if-no-files-found: error
           retention-days: 30
