@@ -1,104 +1,26 @@
-# CARTUCHO DORADO — README PRINCIPAL DEL USB
+# CARTUCHO DORADO — USB CECHG04
 
-**Lee este archivo antes de instalar nada.** Este kit está preparado para la PS3 FAT CECHG04 (NAND), pero conserva rutas separadas para otros modelos y firmwares. No tienes que instalarlo todo: identifica tu caso y utiliza solo la ruta indicada.
+## Contenido seleccionado
+- Flash Writer 4.93: archivos fijados a un commit upstream.
+- HFW 4.93.1 y Evilnat 4.93 CEX estándar: descargados por Actions y verificados con MD5 y SHA-256.
+- Diagnóstico NAND: PyPS3Checker standalone (herramienta para PC, no app PS3).
+- Homebrew: PKGi PS3, webMAN MOD, Apollo Save Tool, ManaGunZ Mod build 639, IRISMAN 4.91.2 y RetroArch PSX CE beta04.
+- Movian eliminado. PS3HEN eliminado porque esta ruta es CFW para CECHG04.
 
-## 1. Preparar el pendrive
+## Preparar el pendrive
+1. FAT32 y tabla MBR.
+2. Extrae el ZIP del artefacto.
+3. Copia el contenido de PS3_CARTUCHO_DORADO a la raíz del USB, no la carpeta contenedora.
+4. Conserva rutas y nombres. No mezcles HFW y CFW en PS3/UPDATE/PS3UPDAT.PUP.
 
-- Memoria recomendada para este kit: 8 GB.
-- Tabla de particiones: MBR.
-- Sistema de archivos: FAT32.
-- Copia el contenido de la carpeta `USB/` directamente a la raíz del pendrive.
-- Conserva los nombres y subcarpetas. No mezcles archivos de rutas distintas.
-- No ejecutes scripts en la PS3: los scripts de descarga se ejecutan en Linux/Termux/PC.
+## Compatibilidad y cautelas
+- CECHG04 usa NAND, nunca NOR.
+- No escribir flash sin dump completo de esta consola, dos copias verificadas y análisis satisfactorio.
+- ManaGunZ Mod build 639 declara pruebas en Evilnat 4.93 CFW; confirma las notas upstream.
+- IRISMAN 4.91.2 declara soporte 4.91, no se certifica aquí para 4.93: opcional, no instalar hasta confirmar compatibilidad.
+- RetroArch PSX CE beta04 es antiguo (2022), opcional; revisar compatibilidad.
+- PKGi es un cliente, no una tienda oficial. Solo utilizar catálogos y contenido autorizado. No se incluyen juegos comerciales, DLC ni licencias.
+- SHA256SUMS.local.txt registra hashes de integridad; si upstream no publica hash, no equivale a firma del desarrollador.
 
-## 2. Identifica tu consola antes de elegir una ruta
-
-En la PS3 abre **Ajustes → Ajustes del sistema → Información del sistema** y apunta la versión exacta del software. No confundas firmware instalado con firmware mínimo de fábrica (MinVerChk).
-
-Para este kit, el caso principal es:
-
-| Dato | CECHG04 |
-|---|---|
-| Familia | FAT |
-| Flash | **NAND** |
-| CFW tradicional | Compatible |
-| Ruta habitual | CFW, según firmware actual |
-| Lector Blu-ray | Placa lógica funcional; mecanismo y láser averiados |
-
-Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), detente y confirma el hardware real.
-
-## 3. Selector: sigue solo una ruta
-
-| Firmware instalado | Ruta que debes abrir | Qué hacer |
-|---|---|---|
-| 3.55 o inferior | Ruta A | CFW CEX directo compatible. No necesitas exploit web para parchear la flash. |
-| 3.56–4.74 | Ruta B1 | CECHG04 con OFW 4.46: sigue exclusivamente [la ruta personalizada 4.46 → HFW 4.93.1 → Flash Writer NAND → CFW CEX estándar](01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_CEX.md). |
-| 4.75–4.92 | Ruta B2 | PS3 Toolset clásico (si está operativo y admite esa versión), respaldo NAND y comprobación antes de parchear. |
-| 4.93 | Ruta B3 | Método específico 4.93: ps3tool.com o Flash Writer 4.93/HFW 4.93.1. Son métodos distintos; no mezcles sus archivos ni pasos. |
-| Superior o sin soporte confirmado | DETENERSE | No actualizar ni escribir flash hasta que exista una ruta verificada. |
-
-**Importante para CECHG04:** seleccionar siempre NAND cuando la herramienta pregunte por el tipo de flash. Nunca NOR.
-
-**No actualices a 4.93 solo por tener la versión más nueva.** Si estás en 4.92 o inferior, no cambies de firmware sin comprobar primero qué método ofrece menos riesgo y está confirmado para tu versión. PS3 Toolset clásico llega hasta 4.92; para 4.93 se necesita el método específico documentado.
-
-## 4. Orden obligatorio de trabajo
-
-1. **Diagnóstico:** confirmar modelo, firmware instalado y estado general. Ejecutar MinVerChk solo para conocer el mínimo de fábrica si hace falta.
-2. **Elegir ruta:** A, B1, B2 o B3. No ejecutar dos rutas a la vez.
-3. **Preparar recuperación:** mando USB funcional, alimentación estable y acceso a Recovery/Safe Mode.
-4. **Respaldar NAND:** crear dump completo de esta consola, guardar dos copias fuera de ella y calcular SHA-256.
-5. **Verificar NAND:** comprobar el dump con PyPS3Checker. Si hay errores, advertencias relevantes, tamaño incorrecto o copias distintas, PARAR. No parchear.
-6. **Parchear e instalar CFW:** seguir la guía exacta del método y firmware elegidos. No usar archivos de otra PS3.
-7. **Primer arranque:** comprobar que XMB inicia correctamente y que la versión de CFW corresponde al paquete elegido.
-8. **Instalar solo las aplicaciones elegidas:** usar la sección 04. No instalar HEN encima de una ruta CFW ni aplicaciones incompatibles con el entorno.
-9. **Variante de firmware:** se usará CEX estándar. El usuario confirma que la placa lógica Blu-ray funciona y que el fallo afecta al mecanismo de expulsión y al láser. NoBD queda descartado.
-10. **Recuperar contenido propio:** utilizar copias de seguridad de juegos físicos que poseas y contenido digital adquirido con tu cuenta. No descargar juegos comerciales de catálogos no autorizados.
-
-## 5. Qué hay en cada carpeta
-
-- `01_LIBERACION/`: selector de herramientas web. Para esta consola, seguir `RUTA_CECHG04_OFW446_A_CFW493_CEX.md`. El Flash Writer 4.93 se autoaloja en red local; no es un PKG.
-- `02_COPIAS_Y_DIAGNOSTICO/`: respaldo, validación y recuperación.
-- `03_FIRMWARE/`: instrucciones para obtener el PUP adecuado. No instales un PUP por estar dentro de una carpeta: debe coincidir con modelo, región, tipo CEX y método.
-- `04_APLICACIONES/`: PKG homebrew y script para descargarlos/verificar hashes. Instala solo lo que necesites y sea compatible con tu CFW/HEN.
-- `05_HERRAMIENTAS_ADICIONALES/`: utilidades auxiliares, IRISMAN y ManaGunZ Mod; revisa su guía de compatibilidad antes de instalar.
-
-## 6. Aplicaciones: orden recomendado tras liberar
-
-No son necesarias para liberar la consola. Una vez que el CFW arranque correctamente:
-
-1. **webMAN MOD**: gestión de juegos, temperaturas y funciones Cobra; opcional.
-2. **ManaGunZ Mod build 639**: gestor avanzado diseñado para bibliotecas grandes de PS1, PS2, PS3, PSP y ROMs; integra núcleos RetroArch. Es un fork comunitario que reemplaza al ManaGunZ original. **Solo incluir como opción para CFW**: probado por su autor en Evilnat 4.93 CFW; HEN no está probado. No lo instales junto al ManaGunZ original ni lo elijas hasta confirmar firmware y entorno.
-3. **IRISMAN 4.91**: gestor alternativo; comprobar compatibilidad antes de instalar.
-4. **Apollo Save Tool**: gestión y respaldo de partidas; opcional.
-5. **PKGi**: cliente de contenido. Úsalo únicamente con contenido que tengas derecho a descargar; los catálogos y servidores externos no están controlados por este proyecto.
-6. **Movian / RetroArch**: opcionales, según uso y compatibilidad.
-
-No instales todos por obligación. Elige un gestor principal (webMAN MOD o ManaGunZ Mod; no hace falta duplicar gestores) y Apollo como utilidad separada. En esta CECHG04 primero confirmaremos el firmware y el CFW antes de activar ManaGunZ Mod.
-
-## 7. Seguridad: condiciones para detenerse
-
-- No escribir NAND sin dump completo y validado.
-- No usar NAND/NOR, PUP, parches ni dumps de otra consola.
-- No mezclar PS3 Toolset clásico, ps3tool.com y Flash Writer: tienen flujos diferentes.
-- No apagar ni desenchufar durante una lectura/escritura de flash o instalación de firmware.
-- En esta CECHG04 se usará CEX estándar. NoBD queda descartado porque el usuario confirma que la placa lógica Blu-ray funciona.
-- Si la herramienta muestra una versión no admitida, un error de lectura o instrucciones distintas de esta guía, detenerse y revisar fuentes actuales.
-
-## 8. Licencias, terceros y contenido
-
-Las aplicaciones son proyectos independientes y conservan sus propias licencias. Este kit no garantiza ni controla catálogos, listas, plugins, servidores o archivos aportados por terceros. El usuario debe comprobar la procedencia, licencia y derechos de cada contenido. La propiedad de un disco físico no autoriza automáticamente cualquier descarga externa.
-
-No se distribuyen juegos comerciales, DLC, RAP/RIF, credenciales, claves, dumps de consolas, firmware Sony ni firmware personalizado de terceros. Los binarios que no puedan redistribuirse legalmente se obtienen desde la publicación oficial del autor.
-
-## 9. Fuentes que debes comprobar el día de uso
-
-- PS3Xploit Team: https://www.ps3xploit.me/
-- PS3 Toolset clásico: https://www.ps3toolset.com/
-- Herramienta web 4.93: https://ps3tool.com/
-- Guía CFW y advertencias NAND: https://consolemods.org/wiki/PS3:Installing_CFW
-- Guía PS3 Toolset: https://consolemods.org/wiki/PS3:PS3_Toolset
-- PS3HEN oficial: https://github.com/PS3Xploit/PS3HEN
-
----
-
-**Regla de oro:** primero identificar, después respaldar, luego verificar y solo entonces modificar. Si no sabes qué ruta te corresponde, no instales nada todavía.
+## Orden
+Confirma modelo, firmware actual y ruta. Instala HFW solo cuando la guía actual lo indique. Dump y verificación NAND antes de parchear. Instala CFW solo después de confirmar el parcheo. Homebrew, después del primer arranque correcto del CFW.

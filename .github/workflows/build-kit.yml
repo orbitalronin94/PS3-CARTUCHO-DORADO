@@ -1,12 +1,14 @@
-name: Build and validate Cartucho Dorado USB
+name: Build and validate Cartucho Dorado USB (CECHG04 minimal)
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-    tags:
-      - "v*"
+    branches: [main]
+    paths:
+      - ".github/workflows/build-kit.yml"
+      - "USB/**"
+      - "scripts/**"
+      - "docs/INVENTARIO-BINARIOS.md"
 
 permissions:
   contents: read
@@ -19,90 +21,61 @@ jobs:
   build-usb:
     runs-on: ubuntu-latest
     steps:
-      - name: Download exact source commit
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 \
-            "https://codeload.github.com/orbitalronin94/PS3-CARTUCHO-DORADO/zip/${SOURCE_SHA}" \
-            --output source.zip
-          mkdir source
-          unzip -q source.zip -d source
-          SOURCE_DIR="$(find source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          test -n "$SOURCE_DIR"
-          cp -a "$SOURCE_DIR/." .
-
+      - uses: actions/checkout@v4
       - name: Validate repository structure and scripts
         run: |
           set -euo pipefail
           bash scripts/check-repo.sh
           bash -n USB/04_APLICACIONES/descargar-homebrew.sh
           bash -n USB/03_FIRMWARE/preparar-firmware.sh
+          bash -n USB/05_HERRAMIENTAS_ADICIONALES/descargar-recursos.sh
           test -s USB/03_FIRMWARE/PREPARAR-FIRMWARE-CECHG04.md
           test -s USB/LEEME-USB.md
-          test -s USB/04_APLICACIONES/LEEME.txt
-
-      - name: Download and verify PS3 firmware PUP files
+      - name: Download and verify HFW 4.93.1 and Evilnat 4.93 CEX
         run: |
           set -euo pipefail
           cd USB/03_FIRMWARE
-          # HFW 4.93.1 mirrored as a GitHub Release asset.
-          # Release metadata publishes SHA-256; PSX-Place publishes the expected MD5.
-          curl --fail --location --retry 3 --retry-delay 2 \
-            "https://github.com/dracinn/Firmware-Updates/releases/download/HFW_EVILNAT/HFW_4.93.1_PS3UPDAT.PUP" \
-            --output HFW_4.93.1_PS3UPDAT.PUP
+          curl --fail --location --retry 3 --retry-delay 2 "https://github.com/dracinn/Firmware-Updates/releases/download/HFW_EVILNAT/HFW_4.93.1_PS3UPDAT.PUP" --output HFW_4.93.1_PS3UPDAT.PUP
           echo "D5B1F953972D0FBBBA5981181D5DD086  HFW_4.93.1_PS3UPDAT.PUP" | md5sum --check -
           echo "1feae7f8b333c97f705974a5cff74e9805a6b7dc5e9e5133a6e3c5a3e6dcdc6e  HFW_4.93.1_PS3UPDAT.PUP" | sha256sum --check -
-          curl --fail --location --retry 3 --retry-delay 2 \
-            "https://github.com/dracinn/Firmware-Updates/releases/download/CFW_EVILNAT_CEX/cex-cfw-4-93-evilnat-cobra-8-5-cex.PS3UPDAT.PUP" \
-            --output EVILNAT_4.93_CEX_STANDARD.PUP
+          curl --fail --location --retry 3 --retry-delay 2 "https://github.com/dracinn/Firmware-Updates/releases/download/CFW_EVILNAT_CEX/cex-cfw-4-93-evilnat-cobra-8-5-cex.PS3UPDAT.PUP" --output EVILNAT_4.93_CEX_STANDARD.PUP
           echo "D3AF31CE6BDBC6790A5504CF8B3DA1B2  EVILNAT_4.93_CEX_STANDARD.PUP" | md5sum --check -
           echo "ad1c01f8aae443643d1c4b31f164fa1bb6b65c504bab9b238065830a5e8e3f9a  EVILNAT_4.93_CEX_STANDARD.PUP" | sha256sum --check -
           cd ../..
-
-      - name: Download official homebrew PKG files and verify SHA-256
+      - name: Download official base homebrew and verify published SHA-256
         run: |
           set -euo pipefail
           sh USB/04_APLICACIONES/descargar-homebrew.sh
-          echo "PKG inventory:"
-          find USB/04_APLICACIONES -maxdepth 1 -type f -name '*.pkg' -printf '%f %s bytes\\n' | sort
           test "$(find USB/04_APLICACIONES -maxdepth 1 -type f -name '*.pkg' | wc -l)" -ge 3
           test -s USB/04_APLICACIONES/SHA256SUMS.txt
-
-      - name: Download offline diagnostics and additional official resources
+      - name: Download selected optional applications and NAND tools
         run: |
           set -euo pipefail
           sh USB/05_HERRAMIENTAS_ADICIONALES/descargar-recursos.sh
-          test -s USB/05_HERRAMIENTAS_ADICIONALES/PS3HEN_offline.zip
           test -s USB/05_HERRAMIENTAS_ADICIONALES/PyPS3checker-standalone.zip
           test -s USB/05_HERRAMIENTAS_ADICIONALES/IRISMAN_4.91.pkg
           test -s USB/05_HERRAMIENTAS_ADICIONALES/ManaGunZ_Mod_build639.pkg
-          test -s USB/05_HERRAMIENTAS_ADICIONALES/MinVerChk.zip
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/RetroArch_PSX_CE_beta04.pkg
           test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/index.html
           test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/flash493.P3T
           test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/.htaccess
           test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/SOURCE.txt
-          test -s USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/serve_flash_writer.py
-          python3 -m py_compile USB/05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/serve_flash_writer.py
+          test -s USB/05_HERRAMIENTAS_ADICIONALES/serve_flash_writer.py
+          python3 -m py_compile USB/05_HERRAMIENTAS_ADICIONALES/serve_flash_writer.py
           test -s USB/01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_CEX.md
           test -s USB/05_HERRAMIENTAS_ADICIONALES/SHA256SUMS.local.txt
-
       - name: Build plug-and-play USB folder
         run: |
           set -euo pipefail
           mkdir -p dist
           cp -a USB dist/PS3_CARTUCHO_DORADO
-          echo "Inventario físico de instaladores incluidos:"
-          find dist/PS3_CARTUCHO_DORADO -type f \( -iname '*.pkg' -o -iname '*.zip' -o -iname '*.self' -o -iname '*.bin' \) -printf '%P %s bytes\\n' | sort
-          echo "Tamaño total del USB:"
+          find dist/PS3_CARTUCHO_DORADO -type f -iname '*.pkg' -printf '%P %s bytes\n' | sort
           du -sh dist/PS3_CARTUCHO_DORADO
           test "$(du -sb dist/PS3_CARTUCHO_DORADO | cut -f1)" -lt 8000000000
-
       - name: Upload ready-to-copy USB package
         uses: actions/upload-artifact@v4
         with:
-          name: PS3-CARTUCHO-DORADO-USB-${{ github.sha }}
+          name: PS3-CARTUCHO-DORADO-USB-CECHG04-MINIMAL-${{ github.sha }}
           path: dist/PS3_CARTUCHO_DORADO/
           if-no-files-found: error
           retention-days: 30
