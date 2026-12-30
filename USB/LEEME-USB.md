@@ -23,7 +23,7 @@ Para este kit, el caso principal es:
 | Flash | **NAND** |
 | CFW tradicional | Compatible |
 | Ruta habitual | CFW, según firmware actual |
-| Lector Blu-ray | Avería conocida; falta diagnosticar si afecta solo al mecanismo o también a la controladora |
+| Lector Blu-ray | Placa lógica funcional; mecanismo y láser averiados |
 
 Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), detente y confirma el hardware real.
 
@@ -51,7 +51,7 @@ Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), de
 6. **Parchear e instalar CFW:** seguir la guía exacta del método y firmware elegidos. No usar archivos de otra PS3.
 7. **Primer arranque:** comprobar que XMB inicia correctamente y que la versión de CFW corresponde al paquete elegido.
 8. **Instalar solo las aplicaciones elegidas:** usar la sección 04. No instalar HEN encima de una ruta CFW ni aplicaciones incompatibles con el entorno.
-9. **Decisión variante de firmware de esta CECHG04:** el usuario ha elegido desactivar Blu-ray mediante CFW CEX estándar para no abrir la consola. Que el mecanismo no trague discos no demuestra por sí solo que la controladora esté averiada; NoBD desactiva la funcionalidad Blu-ray y no repara el mecanismo. Seguir la guía personalizada y asumir esa limitación.
+9. **Variante de firmware:** se usará CEX estándar. El usuario confirma que la placa lógica Blu-ray funciona y que el fallo afecta al mecanismo de expulsión y al láser. NoBD queda descartado.
 10. **Recuperar contenido propio:** utilizar copias de seguridad de juegos físicos que poseas y contenido digital adquirido con tu cuenta. No descargar juegos comerciales de catálogos no autorizados.
 
 ## 5. Qué hay en cada carpeta
