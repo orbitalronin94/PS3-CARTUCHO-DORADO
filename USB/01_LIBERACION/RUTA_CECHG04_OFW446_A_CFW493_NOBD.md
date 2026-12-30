@@ -16,7 +16,7 @@
 ## Archivos que debe contener el USB
 
 1. La carpeta `PS3/UPDATE/` con el HFW 4.93.1, solo durante la primera fase.
-2. `01_LIBERACION/FLASH_WRITER_493/`: `index.html`, `flash493.P3T` y configuración MIME para autoalojar el Flash Writer.
+2. `05_HERRAMIENTAS_ADICIONALES/FLASH_WRITER_493/`: `index.html`, `flash493.P3T` y configuración MIME para autoalojar el Flash Writer.
 3. `02_COPIAS_Y_DIAGNOSTICO/`: guía y herramientas de verificación.
 4. El paquete PyPS3Checker para un ordenador que pueda analizar el dump.
 5. Tras completar el parcheo, sustituir el PUP HFW por **Evilnat 4.93 CEX NoBD** en `PS3/UPDATE/PS3UPDAT.PUP`.
