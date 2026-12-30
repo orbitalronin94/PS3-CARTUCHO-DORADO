@@ -38,6 +38,8 @@ jobs:
           set -euo pipefail
           bash scripts/check-repo.sh
           bash -n USB/04_APLICACIONES/descargar-homebrew.sh
+          bash -n USB/03_FIRMWARE/preparar-firmware.sh
+          test -s USB/03_FIRMWARE/PREPARAR-FIRMWARE-CECHG04.md
           test -s USB/LEEME-USB.md
           test -s USB/04_APLICACIONES/LEEME.txt
 
