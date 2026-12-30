@@ -47,9 +47,70 @@ jobs:
         run: |
           set -euo pipefail
           cd USB/03_FIRMWARE
-          curl --fail --location --retry 3 --retry-delay 2 \
-            "https://www.ps3xploit.me/firmware/hfw/HFW_4.93.1_PS3UPDAT.PUP" \
-            --output HFW_4.93.1_PS3UPDAT.PUP
+          # PS3Xploit origin currently returns HTTP 403 to GitHub runners.
+          # Resolve the documented MEGA mirror from ConsoleMods rather than
+          # hardcoding a truncated MEGA URL (the decryption key is in the URL fragment).
+          sudo apt-get update
+          sudo apt-get install -y megatools
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+
+          page = "https://consolemods.org/wiki/PS3:Firmwares"
+          req = Request(page, headers={"User-Agent": "Mozilla/5.0"})
+          html = urlopen(req, timeout=30).read().decode("utf-8", "replace")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_a = False
+                  self.href = ""
+                  self.text = ""
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.in_a = True
+                      self.href = dict(attrs).get("href", "")
+                      self.text = ""
+              def handle_data(self, data):
+                  if self.in_a:
+                      self.text += data
+              def handle_endtag(self, tag):
+                  if tag == "a" and self.in_a:
+                      if "mega.nz/file/" in self.href and "Alternate link" in self.text:
+                          self.links.append(self.href)
+                      self.in_a = False
+
+          parser = Links()
+          parser.feed(html)
+          if not parser.links:
+              raise SystemExit("No se encontró el enlace MEGA alternativo de HFW 4.93.1")
+          # First HFW alternate MEGA link in the documented firmware section.
+          print(parser.links[0])
+          PY
+          python3 - <<'PY' > "$RUNNER_TEMP/hfw-mega-url.txt"
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          page = urlopen(Request("https://consolemods.org/wiki/PS3:Firmwares", headers={"User-Agent":"Mozilla/5.0"}), timeout=30).read().decode("utf-8","replace")
+          class P(HTMLParser):
+              def __init__(self): super().__init__(); self.a=False; self.href=""; self.text=""; self.links=[]
+              def handle_starttag(self,t,attrs):
+                  if t=="a": self.a=True; self.href=dict(attrs).get("href",""); self.text=""
+              def handle_data(self,d):
+                  if self.a: self.text+=d
+              def handle_endtag(self,t):
+                  if t=="a" and self.a:
+                      if "mega.nz/file/" in self.href and "Alternate link" in self.text: self.links.append(self.href)
+                      self.a=False
+          p=P(); p.feed(page)
+          if not p.links: raise SystemExit("No se encontró espejo MEGA HFW 4.93.1")
+          print(p.links[0])
+          PY
+          HFW_MEGA_URL="$(cat "$RUNNER_TEMP/hfw-mega-url.txt")"
+          megadl --path . "$HFW_MEGA_URL"
+          HFW_DOWNLOADED="$(find . -maxdepth 1 -type f -iname '*.PUP' -printf '%f\\n' | head -n 1)"
+          test -n "$HFW_DOWNLOADED"
+          mv "$HFW_DOWNLOADED" HFW_4.93.1_PS3UPDAT.PUP
           echo "D5B1F953972D0FBBBA5981181D5DD086  HFW_4.93.1_PS3UPDAT.PUP" | md5sum --check -
           curl --fail --location --retry 3 --retry-delay 2 \
             "https://archive.midnightchannel.net/SonyPS/Firmware/index.php/info/download/9d7f3830fb3082febf303bd0ce2f17c9/download/d3af31ce6bdbc6790a5504cf8b3da1b2/EVILNAT_CRC%5B484E0968%5D_FW%5Bv4.93_Evilnat_%5BCEX%5D%5D_PS3UPDAT.PUP" \
