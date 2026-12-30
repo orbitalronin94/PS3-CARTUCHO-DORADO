@@ -1,6 +1,6 @@
 # Preparación de firmware — CECHG04 / OFW 4.46
 
-Este documento evita que el USB se presente como completo cuando no contiene los PUP.
+El workflow del kit descarga ambos PUP al compilar el artefacto y comprueba sus MD5. La PS3 no necesita conectarse a Internet durante el proceso.
 
 ## HFW 4.93.1
 
@@ -23,7 +23,7 @@ Este documento evita que el USB se presente como completo cuando no contiene los
 Después de descargarlos, guarda ambos en esta carpeta del USB:
 
 - `03_FIRMWARE/HFW_4.93.1_PS3UPDAT.PUP`
-- `03_FIRMWARE/EVILNAT_4.93_CEX_estándar.PUP`
+- `03_FIRMWARE/EVILNAT_4.93_CEX_STANDARD.PUP`
 
 Para instalar, copia solo el PUP correspondiente a `PS3/UPDATE/PS3UPDAT.PUP` en la fase indicada. Nunca dejes los dos con ese nombre a la vez.
 
