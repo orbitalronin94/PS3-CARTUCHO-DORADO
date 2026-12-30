@@ -21,9 +21,15 @@ jobs:
   build-usb:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download repository source archive (SHA-256 Git repositories)
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          curl --fail --location --retry 5 --retry-delay 3 \
+            "https://codeload.github.com/orbitalronin94/PS3-CARTUCHO-DORADO/tar.gz/refs/heads/main" \
+            --output /tmp/cartucho-source.tar.gz
+          tar -xzf /tmp/cartucho-source.tar.gz --strip-components=1 -C source
+          cp -a source/. .
       - name: Validate repository structure and scripts
         run: |
           set -euo pipefail
