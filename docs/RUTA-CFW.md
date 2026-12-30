@@ -12,7 +12,7 @@ La CECHG04 es una PS3 FAT con NAND y compatible con CFW tradicional. El procedim
 ## 2. Elegir herramienta según firmware actual
 
 - **3.55 o inferior:** CFW CEX compatible directamente, si el modelo/estado lo permiten. No hace falta el exploit web de Ruta B.
-- **3.56–4.74:** requiere transición a firmware compatible. Caso documentado de este proyecto: CECHG04 OFW 4.46 → HFW 4.93.1 → PS3Xploit Flash Writer 4.93 (NAND) → dump verificado → parcheo → Evilnat 4.93 CEX NoBD elegido por el usuario. Procedimiento detallado en [la guía USB específica](../USB/01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_NOBD.md).
+- **3.56–4.74:** requiere transición a firmware compatible. Caso documentado de este proyecto: CECHG04 OFW 4.46 → HFW 4.93.1 → PS3Xploit Flash Writer 4.93 (NAND) → dump verificado → parcheo → Evilnat 4.93 CEX estándar. Procedimiento detallado en [la guía USB específica](../USB/01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_CEX.md).
 - **4.75–4.92:** PS3 Toolset clásico (bguerville), siempre que el servicio admita la versión concreta.
 - **4.93:** ps3tool.com es la herramienta web alternativa basada en ingeniería inversa de PS3 Toolset y documentada para 4.80–4.93. Como método distinto, PS3Xploit Flash Writer 4.93 requiere HFW 4.93.1. No mezcles los dos métodos ni uses archivos de otra versión.
 - **Superior a 4.93 o sin herramienta confirmada:** detenerse.
