@@ -50,12 +50,13 @@ No se prescribe instalar HFW dos veces de forma automática: seguir la instrucci
 
 La publicación de Evilnat exige HFW 4.93.1. Recomienda alojar los archivos localmente. Las páginas GitHub pueden no negociar TLS compatible con el navegador antiguo de PS3; por eso el paquete incluye los dos archivos del escritor para autoalojamiento.
 
-1. Preparar un servidor HTTP local en un ordenador o dispositivo de la misma red que la PS3. Debe servir `.P3T` correctamente como archivo binario; el archivo `.htaccess` se incluye para Apache.
-2. Abrir el navegador de PS3 y borrar cookies, caché, historial y datos de autenticación.
-3. Abrir la dirección LAN del servidor y cargar la página local del Flash Writer.
-4. Leer las comprobaciones en pantalla. Seleccionar **NAND**, nunca NOR.
-5. Ejecutar las comprobaciones automáticas de versión mínima, firmware, HFW y hash del parche.
-6. Si una comprobación falla, la herramienta aborta o el tipo de flash no coincide: detenerse. No buscar un parche alternativo ni forzar la operación.
+1. **Opción sin PC (Android):** copia la carpeta `FLASH_WRITER_493` al almacenamiento del teléfono, instala Termux desde F-Droid, ejecuta `pkg update && pkg install python iproute2`, entra en esa carpeta y ejecuta `python serve_flash_writer.py`. Averigua la IPv4 local con `ip -4 addr show` y usa esa dirección en el navegador de PS3. El servidor Python incluido sirve `.P3T` como binario y es de solo lectura. Mantén el teléfono y la PS3 en la misma Wi-Fi o conecta la PS3 al hotspot del teléfono. No expongas el servidor a redes públicas.
+2. **Opción PC:** autoalojar la carpeta con Apache/XAMPP; `.htaccess` define el MIME de `.P3T`.
+3. Abrir el navegador de PS3 y borrar cookies, caché, historial y datos de autenticación.
+4. Abrir `http://IP_LOCAL_DEL_TELEFONO:8000/index.html` (o la dirección local del servidor PC) y cargar la página del Flash Writer.
+5. Leer las comprobaciones en pantalla. Seleccionar **NAND**, nunca NOR.
+6. Ejecutar las comprobaciones automáticas de versión mínima, firmware, HFW y hash del parche.
+7. Si una comprobación falla, la herramienta aborta o el tipo de flash no coincide: detenerse. No buscar un parche alternativo ni forzar la operación.
 
 ### Fase 3 — dump NAND antes de escribir
 
