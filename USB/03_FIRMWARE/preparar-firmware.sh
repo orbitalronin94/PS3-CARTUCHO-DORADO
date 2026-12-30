@@ -22,7 +22,7 @@ fi
 
 echo "HFW 4.93.1 verificado: $ACTUAL_MD5"
 echo
-echo "El CFW Evilnat 4.93 CEX NoBD no se descarga automáticamente."
+echo "El CFW Evilnat 4.93 CEX estándar no se descarga automáticamente."
 echo "Descárgalo desde la carpeta oficial de Evilnat indicada en"
 echo "PREPARAR-FIRMWARE-CECHG04.md y comprueba el hash publicado para"
-echo "esa variante exacta. No uses hashes de CEX estándar, PEX ni otras variantes."
+echo "la variante CEX estándar exacta. No uses hashes de CEX estándar, PEX ni otras variantes."
