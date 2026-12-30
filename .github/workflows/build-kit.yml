@@ -43,6 +43,20 @@ jobs:
           test -s USB/LEEME-USB.md
           test -s USB/04_APLICACIONES/LEEME.txt
 
+      - name: Download and verify PS3 firmware PUP files
+        run: |
+          set -euo pipefail
+          cd USB/03_FIRMWARE
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://www.ps3xploit.me/firmware/hfw/HFW_4.93.1_PS3UPDAT.PUP" \
+            --output HFW_4.93.1_PS3UPDAT.PUP
+          echo "D5B1F953972D0FBBBA5981181D5DD086  HFW_4.93.1_PS3UPDAT.PUP" | md5sum --check -
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://archive.midnightchannel.net/SonyPS/Firmware/index.php/info/download/9d7f3830fb3082febf303bd0ce2f17c9/download/d3af31ce6bdbc6790a5504cf8b3da1b2/EVILNAT_CRC%5B484E0968%5D_FW%5Bv4.93_Evilnat_%5BCEX%5D%5D_PS3UPDAT.PUP" \
+            --output EVILNAT_4.93_CEX_STANDARD.PUP
+          echo "D3AF31CE6BDBC6790A5504CF8B3DA1B2  EVILNAT_4.93_CEX_STANDARD.PUP" | md5sum --check -
+          cd ../..
+
       - name: Download official homebrew PKG files and verify SHA-256
         run: |
           set -euo pipefail
