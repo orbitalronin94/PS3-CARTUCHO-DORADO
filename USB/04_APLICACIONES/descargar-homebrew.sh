@@ -22,7 +22,7 @@ download_check \
 download_check \
   "https://github.com/aldostools/webMAN-MOD/releases/download/1.47.50/webMAN_MOD_1.47.50_Installer.pkg" \
   "webMAN_MOD_1.47.50_Installer.pkg" \
-  "fa6ecc561bebd666555828fabcab4c6443790c57ef69b0c970a60c2ce787b995"
+  "83df8f05f7204d58a5491bd083c718fc113e0ebfcb73f394de0415fcb220593e"
 
 download_check \
   "https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps3.pkg" \
