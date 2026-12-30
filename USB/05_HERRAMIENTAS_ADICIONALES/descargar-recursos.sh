@@ -37,6 +37,7 @@ verify_git_blob() {
 # Upstream commit signed by the Flash Writer repository owner.
 # This is Evilnat's 4.93 writer, not a generic/older writer bundle.
 FLASH_COMMIT="a167c406d059e168bbdb70a067a5fe35b84bcb19"
+ALDO_FLASH_COMMIT="a4231d5c2527c0cc31336bf6756bf252a12d7320"
 
 HEN_COMMIT="a8c849edf7d81617931d28151fe2ef4cb959ea0f"
 PYPS3_COMMIT="43d5f961708923ea547a1c69560741524415126d"
@@ -53,7 +54,7 @@ fetch_size "https://github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN
 fetch_size "https://github.com/liquiddisc/ManaGunZ-Mod/releases/download/mod-build639/ManaGunZ_Mod_build639.pkg" "$HERE/ManaGunZ_Mod_build639.pkg" "209576480"
 printf '%s  %s\n' "b09fbe68602dfcbd8d9ea0a4af3d449fe8af548242fdd3efc3c2e8f27d807192" "$HERE/ManaGunZ_Mod_build639.pkg" | sha256sum --check -
 
-fetch_size "https://raw.githubusercontent.com/aldostools/flashwriter/$FLASH_COMMIT/minvercheck.zip" "$HERE/MinVerChk.zip" "6155"
+fetch_size "https://raw.githubusercontent.com/aldostools/flashwriter/$ALDO_FLASH_COMMIT/minvercheck.zip" "$HERE/MinVerChk.zip" "6155"
 unzip -t "$HERE/MinVerChk.zip" >/dev/null
 
 fetch_size "https://raw.githubusercontent.com/xXEvilnatXx/flash-writer/$FLASH_COMMIT/index.html" "$HERE/FLASH_WRITER_493/index.html" "62675"
