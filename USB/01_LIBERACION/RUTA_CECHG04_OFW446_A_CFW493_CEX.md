@@ -2,7 +2,7 @@
 
 **Perfil de destino:** PS3 FAT CECHG04, placa NAND, retail CEX, OFW 4.46, sin modificaciones previas. Wi-Fi y Bluetooth funcionan. El mecanismo de carga Blu-ray no introduce discos. El usuario confirma que la placa lógica Blu-ray funciona; la avería conocida afecta al mecanismo de expulsión y al láser. Se elige CFW estándar.
 
-> **Advertencia:** que el mecanismo no trague discos no demuestra que la controladora Blu-ray esté averiada. estándar desactiva la funcionalidad Blu-ray a nivel de firmware; no repara el mecanismo y no es reversible sin reinstalar un CFW estándar compatible. Esta elección implica renunciar a la unidad óptica mientras se use estándar.
+**Estado del lector:** el usuario confirma que la placa lógica Blu-ray funciona. La avería descrita afecta al mecanismo de expulsión y al láser. Se conserva CEX estándar; esto no repara esos componentes, pero evita desactivar por firmware la electrónica que sí funciona.
 
 ## Decisión de firmware
 
@@ -21,7 +21,7 @@
 4. El paquete PyPS3Checker para un ordenador que pueda analizar el dump.
 5. Tras completar el parcheo, sustituir el PUP HFW por **Evilnat 4.93 CEX estándar** en `PS3/UPDATE/PS3UPDAT.PUP`.
 
-El repositorio no distribuye PUP de Sony/HFW/CFW. Descárgalos de sus publicaciones oficiales y verifica el hash publicado. HFW 4.93.1 tiene MD5 publicado: `D5B1F953972D0FBBBA5981181D5DD086`.
+El artefacto de preparación incorpora HFW 4.93.1 y Evilnat CEX estándar descargados durante la compilación, con MD5 contrastados. HFW: `D5B1F953972D0FBBBA5981181D5DD086`. Evilnat CEX estándar: `D3AF31CE6BDBC6790A5504CF8B3DA1B2` (archivo identificado como CEX estándar en Midnight Channel; el release del desarrollador enlaza la carpeta CEX).
 
 ## Secuencia de trabajo
 
@@ -82,7 +82,7 @@ Solo si el dump es íntegro y PyPS3Checker da un resultado aceptable:
 
 ### Fase 5 — instalar Evilnat estándar
 
-1. Obtener la variante **Evilnat 4.93 Cobra 8.5 CEX estándar**, no NoBT, no estándar+NoBT y no OC, desde la publicación del desarrollador.
+1. Obtener la variante **Evilnat 4.93 Cobra 8.5 CEX estándar**, no NoBD, no NoBT, no NoBD+NoBT y no OC, desde la publicación del desarrollador.
 2. Comprobar el nombre exacto de la variante y el hash disponible en la fuente. Si no se puede verificar la procedencia/hash, no instalar.
 3. Preparar el USB como `PS3/UPDATE/PS3UPDAT.PUP`.
 4. Tras el parcheo, instalar el CFW desde el procedimiento indicado por la guía actual; si la consola está en Safe Mode, usar **System Update** (opción de actualización), nunca Restore PS3 System ni Initialize.
