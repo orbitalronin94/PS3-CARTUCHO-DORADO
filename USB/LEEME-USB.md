@@ -32,7 +32,7 @@ Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), de
 | Firmware instalado | Ruta que debes abrir | Qué hacer |
 |---|---|---|
 | 3.55 o inferior | Ruta A | CFW CEX directo compatible. No necesitas exploit web para parchear la flash. |
-| 3.56–4.74 | Ruta B1 | CECHG04 con OFW 4.46: sigue exclusivamente [la ruta personalizada 4.46 → HFW 4.93.1 → Flash Writer NAND → CFW NoBD](01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_NOBD.md). |
+| 3.56–4.74 | Ruta B1 | CECHG04 con OFW 4.46: sigue exclusivamente [la ruta personalizada 4.46 → HFW 4.93.1 → Flash Writer NAND → CFW CEX estándar](01_LIBERACION/RUTA_CECHG04_OFW446_A_CFW493_CEX.md). |
 | 4.75–4.92 | Ruta B2 | PS3 Toolset clásico (si está operativo y admite esa versión), respaldo NAND y comprobación antes de parchear. |
 | 4.93 | Ruta B3 | Método específico 4.93: ps3tool.com o Flash Writer 4.93/HFW 4.93.1. Son métodos distintos; no mezcles sus archivos ni pasos. |
 | Superior o sin soporte confirmado | DETENERSE | No actualizar ni escribir flash hasta que exista una ruta verificada. |
@@ -51,12 +51,12 @@ Si la etiqueta y la placa no coinciden (por ejemplo, por un cambio de placa), de
 6. **Parchear e instalar CFW:** seguir la guía exacta del método y firmware elegidos. No usar archivos de otra PS3.
 7. **Primer arranque:** comprobar que XMB inicia correctamente y que la versión de CFW corresponde al paquete elegido.
 8. **Instalar solo las aplicaciones elegidas:** usar la sección 04. No instalar HEN encima de una ruta CFW ni aplicaciones incompatibles con el entorno.
-9. **Decisión NoBD de esta CECHG04:** el usuario ha elegido desactivar Blu-ray mediante CFW NoBD para no abrir la consola. Que el mecanismo no trague discos no demuestra por sí solo que la controladora esté averiada; NoBD desactiva la funcionalidad Blu-ray y no repara el mecanismo. Seguir la guía personalizada y asumir esa limitación.
+9. **Decisión variante de firmware de esta CECHG04:** el usuario ha elegido desactivar Blu-ray mediante CFW CEX estándar para no abrir la consola. Que el mecanismo no trague discos no demuestra por sí solo que la controladora esté averiada; NoBD desactiva la funcionalidad Blu-ray y no repara el mecanismo. Seguir la guía personalizada y asumir esa limitación.
 10. **Recuperar contenido propio:** utilizar copias de seguridad de juegos físicos que poseas y contenido digital adquirido con tu cuenta. No descargar juegos comerciales de catálogos no autorizados.
 
 ## 5. Qué hay en cada carpeta
 
-- `01_LIBERACION/`: selector de herramientas web. Para esta consola, seguir `RUTA_CECHG04_OFW446_A_CFW493_NOBD.md`. El Flash Writer 4.93 se autoaloja en red local; no es un PKG.
+- `01_LIBERACION/`: selector de herramientas web. Para esta consola, seguir `RUTA_CECHG04_OFW446_A_CFW493_CEX.md`. El Flash Writer 4.93 se autoaloja en red local; no es un PKG.
 - `02_COPIAS_Y_DIAGNOSTICO/`: respaldo, validación y recuperación.
 - `03_FIRMWARE/`: instrucciones para obtener el PUP adecuado. No instales un PUP por estar dentro de una carpeta: debe coincidir con modelo, región, tipo CEX y método.
 - `04_APLICACIONES/`: PKG homebrew y script para descargarlos/verificar hashes. Instala solo lo que necesites y sea compatible con tu CFW/HEN.
@@ -81,7 +81,7 @@ No instales todos por obligación. Elige un gestor principal (webMAN MOD o ManaG
 - No usar NAND/NOR, PUP, parches ni dumps de otra consola.
 - No mezclar PS3 Toolset clásico, ps3tool.com y Flash Writer: tienen flujos diferentes.
 - No apagar ni desenchufar durante una lectura/escritura de flash o instalación de firmware.
-- En esta CECHG04 se ha elegido NoBD de forma consciente; no confundir esa decisión con un diagnóstico confirmado de la controladora. NoBD desactiva el subsistema Blu-ray.
+- En esta CECHG04 se usará CEX estándar. NoBD queda descartado porque el usuario confirma que la placa lógica Blu-ray funciona.
 - Si la herramienta muestra una versión no admitida, un error de lectura o instrucciones distintas de esta guía, detenerse y revisar fuentes actuales.
 
 ## 8. Licencias, terceros y contenido
